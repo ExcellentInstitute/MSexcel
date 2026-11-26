@@ -199,6 +199,60 @@
             z-index: 9999; border-radius: 50%; object-fit: cover;
         }
 
+        /* --- Chapter 18: Formula Encyclopedia Styles --- */
+        .formula-toolbar {
+            position: sticky; top: 0; z-index: 5; background: var(--surface);
+            padding: 16px 0 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+        }
+        .formula-search-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+        .formula-search-input {
+            flex: 1; min-width: 240px; padding: 12px 16px; font-size: 1rem; font-family: inherit;
+            border: 2px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s;
+        }
+        .formula-search-input:focus { border-color: var(--primary); }
+        .formula-count-badge {
+            background: var(--primary-light); color: var(--primary); font-weight: 700;
+            padding: 8px 14px; border-radius: 20px; font-size: 0.9rem; white-space: nowrap;
+        }
+        .formula-cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+        .formula-pill {
+            background: var(--background); color: var(--text-muted); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+        }
+        .formula-pill:hover, .formula-pill.active {
+            background: var(--primary); color: #ffffff; border-color: var(--primary);
+        }
+        .formula-table-wrap {
+            width: 100%; overflow-x: auto; margin: 16px 0 32px 0;
+            border: 1px solid var(--border); border-radius: 10px;
+        }
+        .formula-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left; }
+        .formula-table thead { background: var(--primary); color: #ffffff; }
+        .formula-table th { padding: 12px 14px; font-weight: 700; white-space: nowrap; }
+        .formula-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: #334155; }
+        .formula-table tbody tr:nth-child(even) { background: #f8fafc; }
+        .formula-table tbody tr:hover { background: var(--primary-light); }
+        .formula-name { font-weight: 700; color: var(--primary); white-space: nowrap; }
+        .formula-code {
+            display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1;
+            padding: 3px 7px; border-radius: 6px; font-family: 'Courier New', monospace;
+            font-size: 0.86rem; color: #0f172a; word-break: break-word;
+        }
+        .copy-f-btn {
+            margin-left: 6px; padding: 2px 7px; font-size: 0.75rem; border-radius: 5px;
+            border: 1px solid var(--border); background: #fff; color: var(--text-muted);
+            cursor: pointer; font-weight: 600;
+        }
+        .copy-f-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        @media print {
+            .formula-toolbar, .copy-f-btn { display: none !important; }
+            .formula-table-wrap { overflow: visible !important; border: 1px solid #000 !important; }
+            .formula-table th { background: #e2e8f0 !important; color: #000 !important; border-bottom: 2px solid #000; }
+            .formula-table td { border-bottom: 1px solid #ccc; font-size: 0.82rem; }
+            .formula-table tr { page-break-inside: avoid; }
+        }
+
         /* --- Responsive & Print --- */
         @media (max-width: 768px) {
             .main-container { flex-direction: column; }
@@ -437,26 +491,86 @@
 
             // Normal Content Loading
             const chapter = excelBookData[index];
+            const escHtml = (str) => String(str)
+                .replace(/&/g, '&').replace(/</g, '<')
+                .replace(/>/g, '>').replace(/"/g, '"');
 
             let htmlContent = `
             <div class="content-wrapper">
                 <div class="note-section allow-select">
                     <h1>${chapter.title}</h1>`;
-            
-            chapter.topics.forEach(topic => {
-                htmlContent += `<h3>${topic.heading}</h3>`;
-                htmlContent += `<p>${topic.text}</p>`;
-                
-                if(topic.shortcut) {
-                    htmlContent += `
-                    <div class="shortcut-box">
-                        <strong>⌨️ Shortcut:</strong> <kbd>${topic.shortcut}</kbd>
-                    </div>`;
-                }
 
-                if(topic.imgSrc) {
-                    htmlContent += `<img src="${topic.imgSrc}" alt="${topic.heading}" onclick="openLightbox(this.src)">`;
-                    htmlContent += `<div class="img-caption">Figure: ${topic.heading}</div>`;
+            if (chapter.isFormulaGuide) {
+                const totalCount = chapter.topics.reduce((acc, t) => acc + (t.formulas ? t.formulas.length : 0), 0);
+                htmlContent += `
+                    <div class="formula-toolbar">
+                        <div class="formula-search-row">
+                            <input type="text" id="formula-search" class="formula-search-input"
+                                placeholder="🔍 Search any Excel formula, syntax, or purpose (e.g., VLOOKUP, SUMIFS, EMI, date)..."
+                                oninput="filterFormulas()">
+                            <span id="formula-count" class="formula-count-badge">Showing ${totalCount} of ${totalCount}</span>
+                        </div>
+                        <div class="formula-cat-pills">
+                            <button class="formula-pill active" onclick="filterByCategory('ALL', this)">All Categories</button>`;
+                chapter.topics.forEach((topic, tIdx) => {
+                    const shortName = topic.heading.split('(')[0].replace(/^\d+\.\s*/, '').trim();
+                    htmlContent += `<button class="formula-pill" onclick="filterByCategory('cat-${tIdx}', this)">${shortName}</button>`;
+                });
+                htmlContent += `</div></div>`;
+            }
+
+            chapter.topics.forEach((topic, tIdx) => {
+                if (topic.formulas && topic.formulas.length > 0) {
+                    htmlContent += `<div class="formula-cat-block" data-cat="cat-${tIdx}">`;
+                    htmlContent += `<h3>${topic.heading}</h3>`;
+                    htmlContent += `<p>${topic.text}</p>`;
+                    if (topic.shortcut) {
+                        htmlContent += `
+                        <div class="shortcut-box">
+                            <strong>⌨️ Tip:</strong> <kbd>${topic.shortcut}</kbd>
+                        </div>`;
+                    }
+                    htmlContent += `
+                    <div class="formula-table-wrap">
+                        <table class="formula-table">
+                            <thead>
+                                <tr>
+                                    <th>Formula</th>
+                                    <th>Syntax</th>
+                                    <th>What It Does</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+                    topic.formulas.forEach(f => {
+                        const [name, syntax, desc, example] = f;
+                        htmlContent += `
+                                <tr class="formula-row">
+                                    <td class="formula-name">${escHtml(name)}</td>
+                                    <td><code class="formula-code">${escHtml(syntax)}</code></td>
+                                    <td>${escHtml(desc)}</td>
+                                    <td>
+                                        <code class="formula-code">${escHtml(example)}</code>
+                                        <button class="copy-f-btn" onclick="copyFormula(this)" data-copy="${escHtml(syntax)}">Copy</button>
+                                    </td>
+                                </tr>`;
+                    });
+                    htmlContent += `</tbody></table></div></div>`;
+                } else {
+                    htmlContent += `<h3>${topic.heading}</h3>`;
+                    htmlContent += `<p>${topic.text}</p>`;
+                    
+                    if(topic.shortcut) {
+                        htmlContent += `
+                        <div class="shortcut-box">
+                            <strong>⌨️ Shortcut:</strong> <kbd>${topic.shortcut}</kbd>
+                        </div>`;
+                    }
+
+                    if(topic.imgSrc) {
+                        htmlContent += `<img src="${topic.imgSrc}" alt="${topic.heading}" onclick="openLightbox(this.src)">`;
+                        htmlContent += `<div class="img-caption">Figure: ${topic.heading}</div>`;
+                    }
                 }
             });
             htmlContent += `</div></div>`;
@@ -467,6 +581,54 @@
             if(window.innerWidth <= 768) {
                 sidebar.classList.add('collapsed');
             }
+        }
+
+        let activeFormulaCat = 'ALL';
+
+        function filterByCategory(catId, btn) {
+            activeFormulaCat = catId;
+            document.querySelectorAll('.formula-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            filterFormulas();
+        }
+
+        function filterFormulas() {
+            const input = document.getElementById('formula-search');
+            const query = input ? input.value.toLowerCase().trim() : '';
+            const blocks = document.querySelectorAll('.formula-cat-block');
+            let visible = 0, total = 0;
+
+            blocks.forEach(block => {
+                const catMatches = (activeFormulaCat === 'ALL' || block.dataset.cat === activeFormulaCat);
+                const rows = block.querySelectorAll('.formula-row');
+                let blockVisible = 0;
+
+                rows.forEach(row => {
+                    total++;
+                    const textMatch = !query || row.textContent.toLowerCase().includes(query);
+                    if (catMatches && textMatch) {
+                        row.style.display = '';
+                        blockVisible++;
+                        visible++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+                block.style.display = blockVisible > 0 ? '' : 'none';
+            });
+
+            const badge = document.getElementById('formula-count');
+            if (badge) badge.textContent = `Showing ${visible} of ${total}`;
+        }
+
+        function copyFormula(btn) {
+            const text = btn.getAttribute('data-copy');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text);
+            }
+            const original = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = original, 1000);
         }
 
         function checkPassword(index) {
@@ -531,7 +693,7 @@
         let isDown = false, startY, scrollTop;
 
         contentDisplay.addEventListener('mousedown', (e) => {
-            if(e.target.closest('.module-card') || e.target.tagName === 'IMG' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+            if(e.target.closest('.module-card') || e.target.closest('.formula-table-wrap') || e.target.tagName === 'IMG' || e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
             isDown = true;
             startY = e.pageY - contentDisplay.offsetTop;
             scrollTop = contentDisplay.scrollTop;
