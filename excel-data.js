@@ -403,7 +403,6 @@ const excelBookData = [
                 imgSrc: "images/ex-51-print-pdf.jpg"
             },
             {
-                {
                 heading: "DCA Practice Assignments",
                 text: "Your practical tasks: 1. Create a monthly student attendance register using Tables and Conditional Formatting (Red for Absent). 2. Build a full Mark Sheet using the IF formula to automatically calculate Pass/Fail grades. 3. Set the Print Area for the Mark Sheet and save it as a PDF.",
                 shortcut: "Save all assignments in your personal DCA folder!",
@@ -413,470 +412,504 @@ const excelBookData = [
     },
     {
         id: "chapter18",
-        title: "Chapter 18: Complete MS Excel Formulas Encyclopedia",
-        isFormulaGuide: true,
+        title: "Chapter 18 (All Formulas): Complete MS Excel Formulas Reference",
         topics: [
             {
-                heading: "1. Math & Trigonometry Functions (65 Functions)",
-                text: "Core arithmetic, rounding, conditional totals, matrix math, random numbers, and trigonometry.",
-                shortcut: "Alt + = inserts AutoSum | Shift + F3 opens Insert Function",
-                formulas: [
-                    ["SUM", "=SUM(num1, [num2], ...)", "Adds all numbers in a range.", "=SUM(A1:A10)"],
-                    ["SUMIF", "=SUMIF(range, criteria, [sum_range])", "Adds cells matching one condition.", "=SUMIF(A1:A10, \">50\")"],
-                    ["SUMIFS", "=SUMIFS(sum_range, crit_range1, crit1, ...)", "Adds cells matching multiple conditions.", "=SUMIFS(C1:C10, A1:A10, \"8th\", B1:B10, \"Pass\")"],
-                    ["SUMPRODUCT", "=SUMPRODUCT(array1, [array2], ...)", "Multiplies corresponding items and sums the results.", "=SUMPRODUCT(A1:A5, B1:B5)"],
-                    ["SUMSQ", "=SUMSQ(num1, [num2], ...)", "Returns the sum of squares of arguments.", "=SUMSQ(3, 4) → 25"],
-                    ["SUMX2MY2", "=SUMX2MY2(array_x, array_y)", "Sum of difference of squares of two arrays.", "=SUMX2MY2(A1:A3, B1:B3)"],
-                    ["SUMX2PY2", "=SUMX2PY2(array_x, array_y)", "Sum of sum of squares of two arrays.", "=SUMX2PY2(A1:A3, B1:B3)"],
-                    ["SUMXMY2", "=SUMXMY2(array_x, array_y)", "Sum of squares of differences of two arrays.", "=SUMXMY2(A1:A3, B1:B3)"],
-                    ["PRODUCT", "=PRODUCT(num1, [num2], ...)", "Multiplies all given numbers together.", "=PRODUCT(A1:A4)"],
-                    ["QUOTIENT", "=QUOTIENT(numerator, denominator)", "Returns integer portion of a division.", "=QUOTIENT(17, 5) → 3"],
-                    ["MOD", "=MOD(number, divisor)", "Returns remainder after division.", "=MOD(17, 5) → 2"],
-                    ["ABS", "=ABS(number)", "Returns absolute (positive) value.", "=ABS(-25) → 25"],
-                    ["SIGN", "=SIGN(number)", "Returns 1 (positive), 0, or -1 (negative).", "=SIGN(-8) → -1"],
-                    ["ROUND", "=ROUND(number, num_digits)", "Rounds to specified decimal places.", "=ROUND(3.14159, 2) → 3.14"],
-                    ["ROUNDUP", "=ROUNDUP(number, num_digits)", "Rounds away from zero.", "=ROUNDUP(3.11, 1) → 3.2"],
-                    ["ROUNDDOWN", "=ROUNDDOWN(number, num_digits)", "Rounds toward zero.", "=ROUNDDOWN(3.99, 1) → 3.9"],
-                    ["MROUND", "=MROUND(number, multiple)", "Rounds to the nearest specified multiple.", "=MROUND(17, 5) → 15"],
-                    ["INT", "=INT(number)", "Rounds down to nearest integer.", "=INT(8.9) → 8"],
-                    ["TRUNC", "=TRUNC(number, [num_digits])", "Cuts off fractional part without rounding.", "=TRUNC(8.99, 1) → 8.9"],
-                    ["CEILING.MATH", "=CEILING.MATH(number, [significance], [mode])", "Rounds up to nearest multiple.", "=CEILING.MATH(24.3, 5) → 25"],
-                    ["FLOOR.MATH", "=FLOOR.MATH(number, [significance], [mode])", "Rounds down to nearest multiple.", "=FLOOR.MATH(24.3, 5) → 20"],
-                    ["ISO.CEILING", "=ISO.CEILING(number, [significance])", "Rounds up regardless of sign.", "=ISO.CEILING(-4.3, 1) → -4"],
-                    ["EVEN", "=EVEN(number)", "Rounds up to the nearest even integer.", "=EVEN(3) → 4"],
-                    ["ODD", "=ODD(number)", "Rounds up to the nearest odd integer.", "=ODD(2) → 3"],
-                    ["POWER", "=POWER(number, power)", "Raises a number to a power.", "=POWER(2, 3) → 8"],
-                    ["SQRT", "=SQRT(number)", "Returns positive square root.", "=SQRT(64) → 8"],
-                    ["SQRTPI", "=SQRTPI(number)", "Returns square root of (number × π).", "=SQRTPI(2) → 2.5066"],
-                    ["EXP", "=EXP(number)", "Returns e raised to a power.", "=EXP(1) → 2.7183"],
-                    ["LN", "=LN(number)", "Returns natural logarithm (base e).", "=LN(2.7183) → 1"],
-                    ["LOG", "=LOG(number, [base])", "Returns logarithm to specified base.", "=LOG(8, 2) → 3"],
-                    ["LOG10", "=LOG10(number)", "Returns base-10 logarithm.", "=LOG10(1000) → 3"],
-                    ["PI", "=PI()", "Returns value of Pi (3.14159265...).", "=PI()*A1^2"],
-                    ["RAND", "=RAND()", "Random decimal between 0 and 1.", "=RAND()"],
-                    ["RANDBETWEEN", "=RANDBETWEEN(bottom, top)", "Random integer between two numbers.", "=RANDBETWEEN(1, 100)"],
-                    ["RANDARRAY", "=RANDARRAY([rows],[cols],[min],[max],[int])", "Generates an array of random numbers (365).", "=RANDARRAY(5, 1, 1, 50, TRUE)"],
-                    ["SEQUENCE", "=SEQUENCE(rows, [cols], [start], [step])", "Generates a sequence of numbers (365).", "=SEQUENCE(10, 1, 1, 1)"],
-                    ["SUBTOTAL", "=SUBTOTAL(func_num, ref1, ...)", "Calculates subtotal ignoring filtered/hidden rows.", "=SUBTOTAL(9, A2:A50)"],
-                    ["AGGREGATE", "=AGGREGATE(func_num, options, ref1, ...)", "Aggregates while optionally ignoring errors/hidden rows.", "=AGGREGATE(9, 6, A1:A20)"],
-                    ["FACT", "=FACT(number)", "Returns factorial of a number (n!).", "=FACT(5) → 120"],
-                    ["FACTDOUBLE", "=FACTDOUBLE(number)", "Returns double factorial (n!!).", "=FACTDOUBLE(6) → 48"],
-                    ["COMBIN", "=COMBIN(number, number_chosen)", "Combinations without repetition.", "=COMBIN(8, 2) → 28"],
-                    ["COMBINA", "=COMBINA(number, number_chosen)", "Combinations with repetition.", "=COMBINA(4, 3) → 20"],
-                    ["MULTINOMIAL", "=MULTINOMIAL(num1, [num2], ...)", "Multinomial of a set of numbers.", "=MULTINOMIAL(2, 3, 4) → 1260"],
-                    ["GCD", "=GCD(num1, [num2], ...)", "Greatest common divisor.", "=GCD(24, 36) → 12"],
-                    ["LCM", "=LCM(num1, [num2], ...)", "Least common multiple.", "=LCM(6, 8) → 24"],
-                    ["ROMAN", "=ROMAN(number, [form])", "Converts Arabic number to Roman text.", "=ROMAN(2026) → MMXXVI"],
-                    ["ARABIC", "=ARABIC(text)", "Converts Roman numeral to Arabic number.", "=ARABIC(\"MCM\") → 1900"],
-                    ["BASE", "=BASE(number, radix, [min_length])", "Converts decimal to text in another base.", "=BASE(255, 16) → FF"],
-                    ["DECIMAL", "=DECIMAL(text, radix)", "Converts text in given base to decimal.", "=DECIMAL(\"FF\", 16) → 255"],
-                    ["RADIANS", "=RADIANS(angle)", "Converts degrees to radians.", "=RADIANS(180) → 3.1416"],
-                    ["DEGREES", "=DEGREES(angle)", "Converts radians to degrees.", "=DEGREES(PI()) → 180"],
-                    ["SIN / COS / TAN", "=SIN(rad) | =COS(rad) | =TAN(rad)", "Sine, Cosine, and Tangent of angle in radians.", "=SIN(RADIANS(30)) → 0.5"],
-                    ["ASIN / ACOS / ATAN", "=ASIN(n) | =ACOS(n) | =ATAN(n)", "Inverse sine, cosine, and tangent.", "=DEGREES(ASIN(0.5)) → 30"],
-                    ["ATAN2", "=ATAN2(x_num, y_num)", "Arctangent from x and y coordinates.", "=ATAN2(1, 1) → 0.7854"],
-                    ["SINH / COSH / TANH", "=SINH(n) | =COSH(n) | =TANH(n)", "Hyperbolic sine, cosine, and tangent.", "=SINH(1) → 1.1752"],
-                    ["ASINH / ACOSH / ATANH", "=ASINH(n) | =ACOSH(n) | =ATANH(n)", "Inverse hyperbolic trig functions.", "=ASINH(1) → 0.8814"],
-                    ["CSC / SEC / COT", "=CSC(rad) | =SEC(rad) | =COT(rad)", "Cosecant, secant, and cotangent.", "=SEC(0) → 1"],
-                    ["CSCH / SECH / COTH / ACOT", "=CSCH(n) | =SECH(n) | =COTH(n) | =ACOT(n)", "Hyperbolic cosecant/secant/cotangent & arccotangent.", "=ACOT(1) → 0.7854"],
-                    ["SERIESSUM", "=SERIESSUM(x, n, m, coefficients)", "Sum of a power series.", "=SERIESSUM(A1, 0, 1, B1:B4)"],
-                    ["MMULT", "=MMULT(array1, array2)", "Matrix product of two arrays.", "=MMULT(A1:B2, C1:D2)"],
-                    ["MDETERM", "=MDETERM(array)", "Matrix determinant of a square array.", "=MDETERM(A1:B2)"],
-                    ["MINVERSE", "=MINVERSE(array)", "Inverse matrix of a square array.", "=MINVERSE(A1:B2)"],
-                    ["MUNIT", "=MUNIT(dimension)", "Returns identity matrix of given size.", "=MUNIT(3)"]
-                ]
+                heading: "1. Formula Rules, Operators, Cell References & Error Codes",
+                text: "Every Excel formula starts with an equals sign (=). Understanding operators, references, and errors is the foundation for all 450+ Excel functions.\n\n" +
+                      "ARITHMETIC & TEXT OPERATORS:\n" +
+                      "• + (Addition): =A1+B1\n" +
+                      "• - (Subtraction / Negation): =A1-B1\n" +
+                      "• * (Multiplication): =A1*B1\n" +
+                      "• / (Division): =A1/B1\n" +
+                      "• ^ (Exponent / Power): =2^3 (returns 8)\n" +
+                      "• % (Percentage): =50% (equals 0.5)\n" +
+                      "• & (Text Join / Concatenation): =A1 & \" \" & B1\n\n" +
+                      "COMPARISON & REFERENCE OPERATORS:\n" +
+                      "• = (Equal), <> (Not Equal), > (Greater), < (Less), >= (Greater or Equal), <= (Less or Equal)\n" +
+                      "• : (Range Operator): A1:A10\n" +
+                      "• , (Union Operator): SUM(A1:A5, C1:C5)\n" +
+                      "• Space (Intersection Operator): =A1:C5 B1:B10\n" +
+                      "• # (Spill Range Operator): =SUM(A1#) sums an entire dynamic array\n" +
+                      "• @ (Implicit Intersection): Returns a single value from a range\n\n" +
+                      "CELL REFERENCES & WILDCARDS:\n" +
+                      "• Relative (A1): Shifts when copied.\n" +
+                      "• Absolute ($A$1): Locked row and column.\n" +
+                      "• Mixed ($A1 or A$1): Locks only column or only row.\n" +
+                      "• Cross-Sheet: =Sheet2!A1 | Cross-Workbook: =[Budget.xlsx]Sheet1!$A$1\n" +
+                      "• Wildcards: * (any characters), ? (one character), ~ (escape *, ?, ~)\n\n" +
+                      "ALL EXCEL ERROR CODES:\n" +
+                      "• #DIV/0! — Division by zero or an empty cell.\n" +
+                      "• #N/A — Value not found (common in VLOOKUP/XLOOKUP/MATCH).\n" +
+                      "• #NAME? — Misspelled function name or unquoted text.\n" +
+                      "• #VALUE! — Wrong data type (e.g., adding text to a number).\n" +
+                      "• #REF! — Invalid or deleted cell reference.\n" +
+                      "• #NUM! — Invalid numeric calculation (e.g., SQRT of negative number).\n" +
+                      "• #NULL! — Incorrect range intersection (missing comma or colon).\n" +
+                      "• #SPILL! — Dynamic array output is blocked by existing data.\n" +
+                      "• #CALC! — Calculation engine error (e.g., empty array in FILTER).\n" +
+                      "• #FIELD! / #CONNECT! / #BLOCKED! / #UNKNOWN! — Linked data type or external connection errors.",
+                shortcut: "Ctrl + ` (Show/Hide all formulas) | F4 (Toggle $ absolute lock) | F9 (Evaluate selected formula)"
             },
             {
-                heading: "2. Logical & LAMBDA Functions (19 Functions)",
-                text: "Make decisions, handle formula errors gracefully, and build reusable custom functions without VBA.",
-                shortcut: "Use IFERROR around VLOOKUP to avoid ugly #N/A errors",
-                formulas: [
-                    ["IF", "=IF(logical_test, val_true, [val_false])", "Checks a condition and returns one of two values.", "=IF(A1>=33, \"Pass\", \"Fail\")"],
-                    ["IFS", "=IFS(test1, val1, [test2, val2], ...)", "Checks multiple conditions in order without nesting.", "=IFS(A1>=90,\"A\", A1>=75,\"B\", TRUE,\"C\")"],
-                    ["IFERROR", "=IFERROR(value, value_if_error)", "Returns fallback value if formula produces any error.", "=IFERROR(A1/B1, 0)"],
-                    ["IFNA", "=IFNA(value, value_if_na)", "Returns fallback value specifically for #N/A errors.", "=IFNA(VLOOKUP(A1,D:E,2,0), \"Not Found\")"],
-                    ["AND", "=AND(logical1, [logical2], ...)", "Returns TRUE only if ALL conditions are TRUE.", "=AND(A1>=40, B1>=40)"],
-                    ["OR", "=OR(logical1, [logical2], ...)", "Returns TRUE if AT LEAST ONE condition is TRUE.", "=OR(A1=\"Admin\", A1=\"Teacher\")"],
-                    ["NOT", "=NOT(logical)", "Reverses TRUE to FALSE and FALSE to TRUE.", "=NOT(A1=0)"],
-                    ["XOR", "=XOR(logical1, [logical2], ...)", "Exclusive OR: TRUE if an odd number of inputs are TRUE.", "=XOR(A1>0, B1>0)"],
-                    ["SWITCH", "=SWITCH(expr, val1, res1, ..., [default])", "Matches expression against a list of exact values.", "=SWITCH(A1, 1,\"Mon\", 2,\"Tue\", \"Other\")"],
-                    ["TRUE / FALSE", "=TRUE() | =FALSE()", "Returns logical constant TRUE or FALSE.", "=TRUE()"],
-                    ["LET", "=LET(name1, val1, calculation)", "Assigns variable names inside a formula for speed/clarity.", "=LET(x, A1*2, x + 10)"],
-                    ["LAMBDA", "=LAMBDA([param1, ...], calculation)", "Creates reusable custom Excel functions (365).", "=LAMBDA(x, y, x*y)(5, 4) → 20"],
-                    ["MAP", "=MAP(array1, lambda)", "Applies a LAMBDA to every value in an array.", "=MAP(A1:A5, LAMBDA(x, x^2))"],
-                    ["REDUCE", "=REDUCE(initial_val, array, lambda)", "Reduces an array to one accumulated value.", "=REDUCE(0, A1:A5, LAMBDA(a,b, a+b))"],
-                    ["SCAN", "=SCAN(initial_val, array, lambda)", "Returns running intermediate values (e.g., running total).", "=SCAN(0, A1:A5, LAMBDA(a,b, a+b))"],
-                    ["MAKEARRAY", "=MAKEARRAY(rows, cols, lambda)", "Generates a calculated array of given dimensions.", "=MAKEARRAY(3, 3, LAMBDA(r,c, r*c))"],
-                    ["BYROW", "=BYROW(array, lambda)", "Applies a LAMBDA to each row of a range.", "=BYROW(A1:C5, LAMBDA(r, MAX(r)))"],
-                    ["BYCOL", "=BYCOL(array, lambda)", "Applies a LAMBDA to each column of a range.", "=BYCOL(A1:C5, LAMBDA(c, SUM(c)))"],
-                    ["ISOMITTED", "=ISOMITTED(argument)", "Checks if an optional LAMBDA argument was omitted.", "=LAMBDA(x, IF(ISOMITTED(x), 0, x))"]
-                ]
+                heading: "2. Math & Arithmetic Functions (Core & Conditional)",
+                text: "• =SUM(num1, [num2], ...) — Adds all numbers in ranges. Example: =SUM(A1:A10)\n" +
+                      "• =SUMIF(range, criteria, [sum_range]) — Sums cells meeting 1 condition. Example: =SUMIF(A1:A10, \">50\", B1:B10)\n" +
+                      "• =SUMIFS(sum_range, criteria_range1, criteria1, ...) — Sums cells meeting multiple conditions. Example: =SUMIFS(C1:C10, A1:A10, \"Class 8\", B1:B10, \"Paid\")\n" +
+                      "• =SUMPRODUCT(array1, [array2], ...) — Multiplies matching items across arrays and sums results. Example: =SUMPRODUCT(A1:A5, B1:B5)\n" +
+                      "• =SUMSQ(num1, [num2], ...) — Returns the sum of the squares of arguments.\n" +
+                      "• =SUMX2MY2(array_x, array_y) — Sum of difference of squares (x^2 - y^2).\n" +
+                      "• =SUMX2PY2(array_x, array_y) — Sum of sum of squares (x^2 + y^2).\n" +
+                      "• =SUMXMY2(array_x, array_y) — Sum of squares of differences (x - y)^2.\n" +
+                      "• =PRODUCT(num1, [num2], ...) — Multiplies all given numbers. Example: =PRODUCT(A1:A4)\n" +
+                      "• =QUOTIENT(numerator, denominator) — Returns integer portion of division. Example: =QUOTIENT(10, 3) -> 3\n" +
+                      "• =MOD(number, divisor) — Returns remainder after division. Example: =MOD(10, 3) -> 1\n" +
+                      "• =ABS(number) — Returns absolute (positive) value. Example: =ABS(-25) -> 25\n" +
+                      "• =SIGN(number) — Returns 1 (positive), 0 (zero), or -1 (negative).\n" +
+                      "• =POWER(number, power) — Raises a number to a power. Example: =POWER(5, 2) -> 25\n" +
+                      "• =SQRT(number) — Returns positive square root. Example: =SQRT(81) -> 9\n" +
+                      "• =SQRTPI(number) — Returns square root of (number * pi).\n" +
+                      "• =EXP(number) — Returns e raised to the power of number.\n" +
+                      "• =LN(number) — Returns natural logarithm (base e) of a number.\n" +
+                      "• =LOG(number, [base]) — Returns logarithm to any specified base. Example: =LOG(8, 2) -> 3\n" +
+                      "• =LOG10(number) — Returns base-10 logarithm. Example: =LOG10(1000) -> 3\n" +
+                      "• =FACT(number) — Returns factorial (n!). Example: =FACT(5) -> 120\n" +
+                      "• =FACTDOUBLE(number) — Returns double factorial (n!!).\n" +
+                      "• =GCD(num1, [num2], ...) — Greatest Common Divisor. Example: =GCD(24, 36) -> 12\n" +
+                      "• =LCM(num1, [num2], ...) — Least Common Multiple. Example: =LCM(4, 6) -> 12\n" +
+                      "• =COMBIN(number, number_chosen) — Combinations without repetition.\n" +
+                      "• =COMBINA(number, number_chosen) — Combinations with repetition.\n" +
+                      "• =PERMUT(number, number_chosen) — Permutations without repetition.\n" +
+                      "• =PERMUTATIONA(number, number_chosen) — Permutations with repetition.\n" +
+                      "• =MULTINOMIAL(num1, [num2], ...) — Ratio of factorial of sum to product of factorials.\n" +
+                      "• =SERIESSUM(x, n, m, coefficients) — Sum of a power series.\n" +
+                      "• =SUBTOTAL(function_num, ref1, ...) — Calculates sum/avg/count ignoring filtered/hidden rows. Example: =SUBTOTAL(109, A2:A50)\n" +
+                      "• =AGGREGATE(function_num, options, ref1, [k]) — Like SUBTOTAL, can also ignore error values and nested subtotals.",
+                shortcut: "Alt + = (AutoSum) | Shift + F3 (Insert Function Dialog)"
             },
             {
-                heading: "3. Text & String Functions (36 Functions)",
-                text: "Clean messy data, combine names, extract substrings, format numbers as text, and match patterns with RegEx.",
-                shortcut: "Use & as a quick shortcut to join text, e.g. =A1&\" \"&B1",
-                formulas: [
-                    ["CONCAT", "=CONCAT(text1, [text2], ...)", "Joins multiple text strings or ranges together.", "=CONCAT(A1, \" \", B1)"],
-                    ["CONCATENATE", "=CONCATENATE(text1, [text2], ...)", "Legacy function to join individual text strings.", "=CONCATENATE(A1, \" \", B1)"],
-                    ["TEXTJOIN", "=TEXTJOIN(delim, ignore_empty, text1, ...)", "Joins range with a delimiter, optionally skipping blanks.", "=TEXTJOIN(\", \", TRUE, A1:A5)"],
-                    ["LEFT", "=LEFT(text, [num_chars])", "Extracts characters from the start (left).", "=LEFT(\"Excel\", 2) → \"Ex\""],
-                    ["RIGHT", "=RIGHT(text, [num_chars])", "Extracts characters from the end (right).", "=RIGHT(\"Excel\", 3) → \"cel\""],
-                    ["MID", "=MID(text, start_num, num_chars)", "Extracts characters from the middle.", "=MID(\"Excellent\", 3, 4) → \"cell\""],
-                    ["LEN", "=LEN(text)", "Counts total characters including spaces.", "=LEN(\"Excel 365\") → 9"],
-                    ["FIND", "=FIND(find_text, within_text, [start])", "Finds position of text (case-sensitive).", "=FIND(\"E\", \"Excel\") → 1"],
-                    ["SEARCH", "=SEARCH(find_text, within_text, [start])", "Finds position of text (case-insensitive, supports wildcards).", "=SEARCH(\"cel\", \"Excel\") → 3"],
-                    ["REPLACE", "=REPLACE(old, start_num, num_chars, new)", "Replaces characters by position.", "=REPLACE(\"2025\", 4, 1, \"6\") → \"2026\""],
-                    ["SUBSTITUTE", "=SUBSTITUTE(text, old, new, [instance])", "Replaces specific matching text.", "=SUBSTITUTE(A1, \"-\", \"/\")"],
-                    ["TRIM", "=TRIM(text)", "Removes extra leading, trailing, and double spaces.", "=TRIM(\"  Rahul   Sharma  \")"],
-                    ["CLEAN", "=CLEAN(text)", "Removes non-printable ASCII characters.", "=CLEAN(A1)"],
-                    ["LOWER", "=LOWER(text)", "Converts all letters to lowercase.", "=LOWER(\"EXCEL\") → \"excel\""],
-                    ["UPPER", "=UPPER(text)", "Converts all letters to UPPERCASE.", "=UPPER(\"excel\") → \"EXCEL\""],
-                    ["PROPER", "=PROPER(text)", "Capitalizes the First Letter of Each Word.", "=PROPER(\"rahul sharma\") → \"Rahul Sharma\""],
-                    ["EXACT", "=EXACT(text1, text2)", "Case-sensitive comparison of two strings.", "=EXACT(\"ABC\", \"abc\") → FALSE"],
-                    ["TEXT", "=TEXT(value, format_text)", "Formats a number or date as custom text.", "=TEXT(TODAY(), \"dd-mmm-yyyy\")"],
-                    ["VALUE", "=VALUE(text)", "Converts numeric text string to an actual number.", "=VALUE(\"₹500\") → 500"],
-                    ["NUMBERVALUE", "=NUMBERVALUE(text, [dec_sep], [grp_sep])", "Converts locale-specific numeric text to number.", "=NUMBERVALUE(\"1.250,50\", \",\", \".\")"],
-                    ["VALUETOTEXT", "=VALUETOTEXT(value, [format])", "Returns text representation of any value.", "=VALUETOTEXT(A1, 0)"],
-                    ["ARRAYTOTEXT", "=ARRAYTOTEXT(array, [format])", "Converts an entire array into a text string.", "=ARRAYTOTEXT(A1:C1)"],
-                    ["CHAR", "=CHAR(number)", "Returns character for ASCII code (1–255).", "=CHAR(10) (Line break)"],
-                    ["CODE", "=CODE(text)", "Returns ASCII code of the first character.", "=CODE(\"A\") → 65"],
-                    ["UNICHAR", "=UNICHAR(number)", "Returns Unicode character for given code point.", "=UNICHAR(8377) → \"₹\""],
-                    ["UNICODE", "=UNICODE(text)", "Returns Unicode code point of first character.", "=UNICODE(\"₹\") → 8377"],
-                    ["REPT", "=REPT(text, number_times)", "Repeats text a specified number of times.", "=REPT(\"★\", 5) → \"★★★★★\""],
-                    ["T", "=T(value)", "Returns text if value is text, otherwise empty string.", "=T(A1)"],
-                    ["DOLLAR", "=DOLLAR(number, [decimals])", "Formats number as currency text.", "=DOLLAR(1234.5, 2) → \"$1,234.50\""],
-                    ["FIXED", "=FIXED(number, [decimals], [no_commas])", "Rounds and formats number as text with commas.", "=FIXED(1234.567, 1) → \"1,234.6\""],
-                    ["TEXTBEFORE", "=TEXTBEFORE(text, delim, [inst], ...)", "Extracts text before a delimiter (365).", "=TEXTBEFORE(\"a@b.com\", \"@\") → \"a\""],
-                    ["TEXTAFTER", "=TEXTAFTER(text, delim, [inst], ...)", "Extracts text after a delimiter (365).", "=TEXTAFTER(\"a@b.com\", \"@\") → \"b.com\""],
-                    ["TEXTSPLIT", "=TEXTSPLIT(text, col_delim, [row_delim])", "Splits text into cells by delimiter (365).", "=TEXTSPLIT(\"A,B,C\", \",\")"],
-                    ["REGEXTEST", "=REGEXTEST(text, pattern, [case_sens])", "Checks if text matches a Regular Expression (365).", "=REGEXTEST(A1, \"^[0-9]{10}$\")"],
-                    ["REGEXEXTRACT", "=REGEXEXTRACT(text, pattern, [mode])", "Extracts RegEx matches from text (365).", "=REGEXEXTRACT(A1, \"[0-9]+\")"],
-                    ["REGEXREPLACE", "=REGEXREPLACE(text, pattern, replacement)", "Replaces RegEx pattern matches in text (365).", "=REGEXREPLACE(A1, \"\\s+\", \" \")"],
-                    ["ASC / DBCS / BAHTTEXT / PHONETIC", "=BAHTTEXT(num) | =PHONETIC(ref)", "Specialized Asian language & Thai currency text functions.", "=BAHTTEXT(100)"]
-                ]
+                heading: "3. Rounding, Random, Matrix & Number System Functions",
+                text: "ROUNDING FUNCTIONS:\n" +
+                      "• =ROUND(number, num_digits) — Rounds to specified decimal places. Example: =ROUND(3.146, 2) -> 3.15\n" +
+                      "• =ROUNDUP(number, num_digits) — Always rounds away from zero. Example: =ROUNDUP(3.11, 1) -> 3.2\n" +
+                      "• =ROUNDDOWN(number, num_digits) — Always rounds toward zero. Example: =ROUNDDOWN(3.99, 1) -> 3.9\n" +
+                      "• =MROUND(number, multiple) — Rounds to nearest multiple. Example: =MROUND(17, 5) -> 15\n" +
+                      "• =INT(number) — Rounds down to nearest integer. Example: =INT(8.9) -> 8, =INT(-8.9) -> -9\n" +
+                      "• =TRUNC(number, [num_digits]) — Cuts off decimals without rounding. Example: =TRUNC(-8.9) -> -8\n" +
+                      "• =CEILING.MATH(number, [significance], [mode]) — Rounds up to nearest integer or multiple.\n" +
+                      "• =CEILING.PRECISE(number, [significance]) / =ISO.CEILING(number, [significance]) — Rounds up regardless of sign.\n" +
+                      "• =FLOOR.MATH(number, [significance], [mode]) — Rounds down to nearest integer or multiple.\n" +
+                      "• =FLOOR.PRECISE(number, [significance]) — Rounds down regardless of sign.\n" +
+                      "• =EVEN(number) — Rounds up away from zero to nearest even integer.\n" +
+                      "• =ODD(number) — Rounds up away from zero to nearest odd integer.\n\n" +
+                      "RANDOM & SEQUENCE FUNCTIONS:\n" +
+                      "• =RAND() — Random decimal between 0 and 1 (recalculates on change).\n" +
+                      "• =RANDBETWEEN(bottom, top) — Random whole number between bounds. Example: =RANDBETWEEN(1, 100)\n" +
+                      "• =RANDARRAY([rows], [columns], [min], [max], [whole_number]) — Generates an array of random numbers (Excel 365).\n" +
+                      "• =SEQUENCE(rows, [columns], [start], [step]) — Generates a sequential list of numbers (Excel 365). Example: =SEQUENCE(10, 1, 1, 1)\n\n" +
+                      "NUMBER SYSTEMS & MATRIX MATH:\n" +
+                      "• =ROMAN(number, [form]) — Converts Arabic number to Roman numerals. Example: =ROMAN(2026) -> MMXXVI\n" +
+                      "• =ARABIC(text) — Converts Roman numeral back to Arabic number. Example: =ARABIC(\"XLII\") -> 42\n" +
+                      "• =BASE(number, radix, [min_length]) — Converts number into text in another base (2 to 36).\n" +
+                      "• =DECIMAL(text, radix) — Converts text in a given base back to base-10 decimal.\n" +
+                      "• =MDETERM(array) — Returns matrix determinant of an array.\n" +
+                      "• =MINVERSE(array) — Returns inverse matrix of an array.\n" +
+                      "• =MMULT(array1, array2) — Returns matrix product of two arrays.\n" +
+                      "• =MUNIT(dimension) — Returns identity (unit) matrix of specified dimension.",
+                shortcut: "F9 (Recalculate RAND and RANDBETWEEN values instantly)"
             },
             {
-                heading: "4. Lookup, Reference & Dynamic Array Functions (40 Functions)",
-                text: "Search giant tables, link data across sheets, reshape arrays dynamically, and build automated dashboards.",
-                shortcut: "Press F4 while selecting a lookup table to lock it with $ signs",
-                formulas: [
-                    ["VLOOKUP", "=VLOOKUP(val, table, col_idx, [range_lookup])", "Searches first column vertically and returns value from right.", "=VLOOKUP(101, A2:D50, 3, FALSE)"],
-                    ["HLOOKUP", "=HLOOKUP(val, table, row_idx, [range_lookup])", "Searches top row horizontally and returns value below.", "=HLOOKUP(\"Q1\", A1:E10, 4, FALSE)"],
-                    ["XLOOKUP", "=XLOOKUP(val, lookup_arr, return_arr, [not_found])", "Modern all-direction lookup replacing VLOOKUP/HLOOKUP.", "=XLOOKUP(101, A2:A50, C2:C50, \"Missing\")"],
-                    ["XMATCH", "=XMATCH(val, lookup_arr, [match_mode], [search])", "Returns relative position of an item (modern MATCH).", "=XMATCH(\"Rahul\", A2:A50)"],
-                    ["LOOKUP", "=LOOKUP(val, lookup_vec, [result_vec])", "Legacy vector/array lookup (requires sorted data).", "=LOOKUP(85, {0,50,80}, {\"F\",\"P\",\"A\"})"],
-                    ["INDEX", "=INDEX(array, row_num, [col_num])", "Returns value at given row and column intersection.", "=INDEX(A1:C10, 4, 2)"],
-                    ["MATCH", "=MATCH(val, lookup_arr, [match_type])", "Returns position of item (0 = exact match).", "=MATCH(\"Math\", A1:E1, 0)"],
-                    ["OFFSET", "=OFFSET(ref, rows, cols, [height], [width])", "Returns a range shifted by given rows/columns.", "=OFFSET(A1, 2, 1)"],
-                    ["INDIRECT", "=INDIRECT(ref_text, [a1])", "Converts a text string into a live cell reference.", "=INDIRECT(\"Sheet2!A\" & B1)"],
-                    ["CHOOSE", "=CHOOSE(index_num, val1, [val2], ...)", "Picks a value from a list by index number.", "=CHOOSE(2, \"Low\", \"Med\", \"High\")"],
-                    ["ROW / ROWS", "=ROW([ref]) | =ROWS(array)", "Returns row number of a cell / total rows in range.", "=ROWS(A1:A50) → 50"],
-                    ["COLUMN / COLUMNS", "=COLUMN([ref]) | =COLUMNS(array)", "Returns column number / total columns in range.", "=COLUMNS(A1:F1) → 6"],
-                    ["ADDRESS", "=ADDRESS(row_num, col_num, [abs_num])", "Creates a cell address as text.", "=ADDRESS(2, 3) → \"$C$2\""],
-                    ["AREAS", "=AREAS(reference)", "Counts number of separate areas in a reference.", "=AREAS((A1:B2, D4:E5)) → 2"],
-                    ["HYPERLINK", "=HYPERLINK(link_location, [friendly_name])", "Creates a clickable link to a web page or sheet.", "=HYPERLINK(\"https://excel.com\", \"Open\")"],
-                    ["TRANSPOSE", "=TRANSPOSE(array)", "Flips rows into columns and columns into rows.", "=TRANSPOSE(A1:D2)"],
-                    ["FORMULATEXT", "=FORMULATEXT(reference)", "Displays the formula inside another cell as text.", "=FORMULATEXT(C5)"],
-                    ["GETPIVOTDATA", "=GETPIVOTDATA(data_field, pivot_table, ...)", "Extracts specific summary data from a PivotTable.", "=GETPIVOTDATA(\"Sales\", $A$3, \"Class\", \"8th\")"],
-                    ["RTD", "=RTD(progID, server, topic1, ...)", "Retrieves real-time data from a COM automation server.", "=RTD(\"my.feed\",, \"AAPL\")"],
-                    ["FILTER", "=FILTER(array, include, [if_empty])", "Dynamically filters a range based on criteria (365).", "=FILTER(A2:C50, B2:B50=\"Pass\", \"None\")"],
-                    ["SORT", "=SORT(array, [sort_idx], [order], [by_col])", "Dynamically sorts a range (1=Asc, -1=Desc) (365).", "=SORT(A2:C50, 3, -1)"],
-                    ["SORTBY", "=SORTBY(array, by_array1, [order1], ...)", "Sorts a range based on values in another range (365).", "=SORTBY(A2:B50, B2:B50, -1)"],
-                    ["UNIQUE", "=UNIQUE(array, [by_col], [exactly_once])", "Extracts distinct/unique values from a list (365).", "=UNIQUE(A2:A100)"],
-                    ["CHOOSECOLS", "=CHOOSECOLS(array, col_num1, ...)", "Extracts specific columns from an array (365).", "=CHOOSECOLS(A1:E10, 1, 3, 5)"],
-                    ["CHOOSEROWS", "=CHOOSEROWS(array, row_num1, ...)", "Extracts specific rows from an array (365).", "=CHOOSEROWS(A1:E10, 1, -1)"],
-                    ["TAKE", "=TAKE(array, rows, [cols])", "Keeps first or last N rows/columns (365).", "=TAKE(A2:C50, 5)"],
-                    ["DROP", "=DROP(array, rows, [cols])", "Removes first or last N rows/columns (365).", "=DROP(A1:C50, 1)"],
-                    ["EXPAND", "=EXPAND(array, rows, [cols], [pad_with])", "Expands an array to specified dimensions (365).", "=EXPAND(A1:B2, 4, 4, \"-\")"],
-                    ["VSTACK", "=VSTACK(array1, [array2], ...)", "Stacks multiple ranges vertically into one list (365).", "=VSTACK(Sheet1!A2:C10, Sheet2!A2:C10)"],
-                    ["HSTACK", "=HSTACK(array1, [array2], ...)", "Appends multiple ranges side-by-side horizontally (365).", "=HSTACK(A1:B10, D1:E10)"],
-                    ["TOCOL / TOROW", "=TOCOL(array, [ignore]) | =TOROW(array)", "Flattens a 2D table into a single column or row (365).", "=TOCOL(A1:C5, 1)"],
-                    ["WRAPCOLS / WRAPROWS", "=WRAPROWS(vector, wrap_count, [pad])", "Wraps a 1D list into a 2D table (365).", "=WRAPROWS(A1:A12, 3)"],
-                    ["GROUPBY", "=GROUPBY(row_fields, values, function, ...)", "Formula-based PivotTable grouping by rows (365).", "=GROUPBY(A2:A50, C2:C50, SUM)"],
-                    ["PIVOTBY", "=PIVOTBY(row_flds, col_flds, vals, func)", "Formula-based 2D PivotTable (365).", "=PIVOTBY(A2:A50, B2:B50, C2:C50, SUM)"],
-                    ["PERCENTOF", "=PERCENTOF(data_subset, data_all)", "Returns percentage a subset represents of total (365).", "=PERCENTOF(A1:A5, A1:A20)"],
-                    ["IMAGE", "=IMAGE(source, [alt_text], [sizing])", "Inserts an image directly inside a cell from URL (365).", "=IMAGE(\"https://site.com/logo.png\")"],
-                    ["STOCKHISTORY", "=STOCKHISTORY(stock, start, [end], [int])", "Fetches historical stock/currency prices (365).", "=STOCKHISTORY(\"MSFT\", \"2025-01-01\")"],
-                    ["TRANSLATE / DETECTLANGUAGE", "=TRANSLATE(text, [src], [target])", "Translates or detects text language (365).", "=TRANSLATE(\"Hello\", \"en\", \"hi\")"]
-                ]
+                heading: "4. Trigonometry & Hyperbolic Functions",
+                text: "ANGLE CONVERSION & CONSTANTS:\n" +
+                      "• =PI() — Returns mathematical constant Pi (3.14159265358979).\n" +
+                      "• =RADIANS(angle) — Converts degrees to radians. Example: =RADIANS(180) -> 3.14159\n" +
+                      "• =DEGREES(angle) — Converts radians to degrees. Example: =DEGREES(PI()) -> 180\n\n" +
+                      "TRIGONOMETRIC FUNCTIONS (Inputs in Radians):\n" +
+                      "• =SIN(number) / =COS(number) / =TAN(number) — Sine, Cosine, Tangent. Example: =SIN(RADIANS(30)) -> 0.5\n" +
+                      "• =CSC(number) / =SEC(number) / =COT(number) — Cosecant, Secant, Cotangent.\n" +
+                      "• =ASIN(number) / =ACOS(number) / =ATAN(number) — Inverse Sine, Cosine, Tangent (returns radians).\n" +
+                      "• =ATAN2(x_num, y_num) — Arctangent from x and y coordinates.\n" +
+                      "• =ACOT(number) — Principal value of arccotangent.\n\n" +
+                      "HYPERBOLIC FUNCTIONS:\n" +
+                      "• =SINH(number) / =COSH(number) / =TANH(number) — Hyperbolic Sine, Cosine, Tangent.\n" +
+                      "• =CSCH(number) / =SECH(number) / =COTH(number) — Hyperbolic Cosecant, Secant, Cotangent.\n" +
+                      "• =ASINH(number) / =ACOSH(number) / =ATANH(number) / =ACOTH(number) — Inverse Hyperbolic functions.",
+                shortcut: "Wrap degree angles in RADIANS(), e.g., =COS(RADIANS(60))"
             },
             {
-                heading: "5. Date & Time Functions (25 Functions)",
-                text: "Calculate ages, working days, due dates, attendance durations, and financial calendar intervals.",
-                shortcut: "Ctrl + ; inserts Today's Date | Ctrl + Shift + ; inserts Current Time",
-                formulas: [
-                    ["TODAY", "=TODAY()", "Returns current system date (updates automatically).", "=TODAY()"],
-                    ["NOW", "=NOW()", "Returns current date and time.", "=NOW()"],
-                    ["DATE", "=DATE(year, month, day)", "Creates a valid Excel date from year, month, day.", "=DATE(2026, 11, 27)"],
-                    ["DATEVALUE", "=DATEVALUE(date_text)", "Converts date stored as text to an Excel date.", "=DATEVALUE(\"27-Nov-2026\")"],
-                    ["TIME", "=TIME(hour, minute, second)", "Creates a valid Excel time from hour, min, sec.", "=TIME(14, 30, 0) → 2:30 PM"],
-                    ["TIMEVALUE", "=TIMEVALUE(time_text)", "Converts time text string to decimal time.", "=TIMEVALUE(\"6:00 PM\") → 0.75"],
-                    ["YEAR", "=YEAR(serial_number)", "Extracts the 4-digit year from a date.", "=YEAR(A1) → 2026"],
-                    ["MONTH", "=MONTH(serial_number)", "Extracts month number (1–12).", "=MONTH(A1) → 11"],
-                    ["DAY", "=DAY(serial_number)", "Extracts day of month (1–31).", "=DAY(A1) → 27"],
-                    ["HOUR", "=HOUR(serial_number)", "Extracts hour (0–23) from a time.", "=HOUR(NOW())"],
-                    ["MINUTE", "=MINUTE(serial_number)", "Extracts minute (0–59) from a time.", "=MINUTE(NOW())"],
-                    ["SECOND", "=SECOND(serial_number)", "Extracts second (0–59) from a time.", "=SECOND(NOW())"],
-                    ["WEEKDAY", "=WEEKDAY(serial_num, [return_type])", "Returns day of week as number (1=Sun..7=Sat).", "=WEEKDAY(TODAY(), 2)"],
-                    ["WEEKNUM", "=WEEKNUM(serial_num, [return_type])", "Returns week number of the year (1–53).", "=WEEKNUM(TODAY())"],
-                    ["ISOWEEKNUM", "=ISOWEEKNUM(date)", "Returns ISO-8601 week number of the year.", "=ISOWEEKNUM(TODAY())"],
-                    ["EDATE", "=EDATE(start_date, months)", "Adds or subtracts exact months from a date.", "=EDATE(A1, 6)"],
-                    ["EOMONTH", "=EOMONTH(start_date, months)", "Returns the last day of the month N months away.", "=EOMONTH(TODAY(), 0)"],
-                    ["DATEDIF", "=DATEDIF(start_date, end_date, unit)", "Difference in years (\"Y\"), months (\"M\"), or days (\"D\").", "=DATEDIF(A1, TODAY(), \"Y\")"],
-                    ["DAYS", "=DAYS(end_date, start_date)", "Returns exact number of days between two dates.", "=DAYS(B1, A1)"],
-                    ["DAYS360", "=DAYS360(start_date, end_date, [method])", "Days between dates based on a 360-day year.", "=DAYS360(A1, B1)"],
-                    ["NETWORKDAYS", "=NETWORKDAYS(start, end, [holidays])", "Counts working days (Mon–Fri) excluding holidays.", "=NETWORKDAYS(A1, B1, H1:H10)"],
-                    ["NETWORKDAYS.INTL", "=NETWORKDAYS.INTL(start, end, [wknd], [hol])", "Working days with custom weekend (e.g., 11 = Sunday only).", "=NETWORKDAYS.INTL(A1, B1, 11)"],
-                    ["WORKDAY", "=WORKDAY(start_date, days, [holidays])", "Returns date N working days in the future/past.", "=WORKDAY(TODAY(), 10)"],
-                    ["WORKDAY.INTL", "=WORKDAY.INTL(start, days, [wknd], [hol])", "Workday date with custom weekend days.", "=WORKDAY.INTL(TODAY(), 15, 11)"],
-                    ["YEARFRAC", "=YEARFRAC(start_date, end_date, [basis])", "Fraction of a year between two dates.", "=YEARFRAC(A1, B1, 1)"]
-                ]
+                heading: "5. Logical, Error-Handling & LAMBDA Functions",
+                text: "CORE LOGICAL FUNCTIONS:\n" +
+                      "• =IF(logical_test, value_if_true, [value_if_false]) — Decision making. Example: =IF(A1>=33, \"Pass\", \"Fail\")\n" +
+                      "• =IFS(test1, value1, [test2, value2], ...) — Multiple IF checks without nesting. Example: =IFS(A1>=90, \"A\", A1>=75, \"B\", TRUE, \"C\")\n" +
+                      "• =SWITCH(expression, val1, res1, ..., [default]) — Matches one value against a list of exact cases. Example: =SWITCH(A1, 1, \"Sun\", 2, \"Mon\", \"Other\")\n" +
+                      "• =AND(logical1, [logical2], ...) — Returns TRUE only if ALL conditions are true.\n" +
+                      "• =OR(logical1, [logical2], ...) — Returns TRUE if ANY condition is true.\n" +
+                      "• =NOT(logical) — Reverses TRUE to FALSE and FALSE to TRUE.\n" +
+                      "• =XOR(logical1, [logical2], ...) — Exclusive OR: TRUE when an odd number of inputs are TRUE.\n" +
+                      "• =TRUE() / =FALSE() — Returns logical constants TRUE or FALSE.\n\n" +
+                      "ERROR HANDLING:\n" +
+                      "• =IFERROR(value, value_if_error) — Replaces any error (#DIV/0!, #N/A, etc.) with custom output. Example: =IFERROR(A1/B1, 0)\n" +
+                      "• =IFNA(value, value_if_na) — Specifically catches #N/A errors from lookup formulas.\n\n" +
+                      "MODERN PROGRAMMABLE FUNCTIONS (Excel 365):\n" +
+                      "• =LET(name1, val1, ..., calculation) — Assigns variable names inside a formula for speed and readability. Example: =LET(x, A1*2, x+10)\n" +
+                      "• =LAMBDA([param1, ...], calculation) — Creates reusable custom Excel functions without VBA.\n" +
+                      "• =ISOMITTED(argument) — Checks if an optional parameter in a LAMBDA was left blank.\n" +
+                      "• =MAP(array1, ..., lambda) — Applies a LAMBDA to every individual value in an array.\n" +
+                      "• =REDUCE([initial_value], array, lambda) — Reduces an array to a single accumulated value.\n" +
+                      "• =SCAN([initial_value], array, lambda) — Returns an array of intermediate running totals/values.\n" +
+                      "• =MAKEARRAY(rows, cols, lambda) — Builds a custom array of specified size via LAMBDA.\n" +
+                      "• =BYROW(array, lambda) — Applies a LAMBDA to each row and returns one result per row.\n" +
+                      "• =BYCOL(array, lambda) — Applies a LAMBDA to each column and returns one result per column.",
+                shortcut: "Wrap risky formulas in =IFERROR(formula, \"-\") to keep sheets clean"
             },
             {
-                heading: "6. Statistical Functions (66 Functions)",
-                text: "Analyze student scores, averages, rankings, distributions, variance, correlation, and forecasting.",
-                shortcut: "Highlight numbers and check the bottom-right Status Bar for instant Sum/Average/Count",
-                formulas: [
-                    ["AVERAGE", "=AVERAGE(num1, [num2], ...)", "Arithmetic mean of numbers (ignores text/blanks).", "=AVERAGE(A1:A10)"],
-                    ["AVERAGEA", "=AVERAGEA(val1, [val2], ...)", "Average treating text as 0 and TRUE as 1.", "=AVERAGEA(A1:A10)"],
-                    ["AVERAGEIF", "=AVERAGEIF(range, criteria, [avg_range])", "Average of cells matching one condition.", "=AVERAGEIF(B1:B10, \">50\")"],
-                    ["AVERAGEIFS", "=AVERAGEIFS(avg_range, crit_r1, crit1, ...)", "Average matching multiple conditions.", "=AVERAGEIFS(C1:C10, A1:A10, \"8th\")"],
-                    ["COUNT", "=COUNT(val1, [val2], ...)", "Counts cells containing numbers only.", "=COUNT(A1:A50)"],
-                    ["COUNTA", "=COUNTA(val1, [val2], ...)", "Counts all non-empty cells (text + numbers).", "=COUNTA(A1:A50)"],
-                    ["COUNTBLANK", "=COUNTBLANK(range)", "Counts empty cells in a range.", "=COUNTBLANK(A1:A50)"],
-                    ["COUNTIF", "=COUNTIF(range, criteria)", "Counts cells matching one condition.", "=COUNTIF(B1:B50, \"Present\")"],
-                    ["COUNTIFS", "=COUNTIFS(crit_r1, crit1, [crit_r2, crit2])", "Counts rows matching multiple conditions.", "=COUNTIFS(A1:A50,\"8th\", B1:B50,\"Pass\")"],
-                    ["MAX / MAXA", "=MAX(num1, ...) | =MAXA(val1, ...)", "Returns highest value in a range.", "=MAX(A1:A50)"],
-                    ["MAXIFS", "=MAXIFS(max_range, crit_r1, crit1, ...)", "Highest value matching one or more conditions.", "=MAXIFS(C1:C50, A1:A50, \"8th\")"],
-                    ["MIN / MINA", "=MIN(num1, ...) | =MINA(val1, ...)", "Returns lowest value in a range.", "=MIN(A1:A50)"],
-                    ["MINIFS", "=MINIFS(min_range, crit_r1, crit1, ...)", "Lowest value matching one or more conditions.", "=MINIFS(C1:C50, A1:A50, \"8th\")"],
-                    ["MEDIAN", "=MEDIAN(num1, [num2], ...)", "Returns middle value of a sorted set.", "=MEDIAN(A1:A20)"],
-                    ["MODE.SNGL / MODE.MULT", "=MODE.SNGL(n1,...) | =MODE.MULT(n1,...)", "Most frequently occurring number(s).", "=MODE.SNGL(A1:A20)"],
-                    ["LARGE", "=LARGE(array, k)", "Returns the k-th largest value (e.g., 2nd topper).", "=LARGE(B1:B50, 2)"],
-                    ["SMALL", "=SMALL(array, k)", "Returns the k-th smallest value.", "=SMALL(B1:B50, 3)"],
-                    ["RANK.EQ / RANK.AVG", "=RANK.EQ(num, ref, [order])", "Rank of a number in a list (0=Desc, 1=Asc).", "=RANK.EQ(B2, $B$2:$B$50, 0)"],
-                    ["PERCENTILE.INC / .EXC", "=PERCENTILE.INC(array, k)", "Returns k-th percentile (0 to 1).", "=PERCENTILE.INC(A1:A50, 0.9)"],
-                    ["PERCENTRANK.INC / .EXC", "=PERCENTRANK.INC(array, x, [sig])", "Percentage rank of a value in a dataset.", "=PERCENTRANK.INC(A1:A50, A2)"],
-                    ["QUARTILE.INC / .EXC", "=QUARTILE.INC(array, quart)", "Returns quartile (0=Min, 1=25%, 2=Med, 3=75%, 4=Max).", "=QUARTILE.INC(A1:A50, 3)"],
-                    ["STDEV.S / STDEV.P", "=STDEV.S(n1,...) | =STDEV.P(n1,...)", "Standard deviation of a Sample (.S) or Population (.P).", "=STDEV.S(A1:A20)"],
-                    ["STDEVA / STDEVPA", "=STDEVA(v1,...) | =STDEVPA(v1,...)", "Standard deviation including text/logicals.", "=STDEVA(A1:A20)"],
-                    ["VAR.S / VAR.P", "=VAR.S(n1,...) | =VAR.P(n1,...)", "Variance of a Sample (.S) or Population (.P).", "=VAR.S(A1:A20)"],
-                    ["VARA / VARPA", "=VARA(v1,...) | =VARPA(v1,...)", "Variance including text/logicals.", "=VARA(A1:A20)"],
-                    ["AVEDEV", "=AVEDEV(num1, [num2], ...)", "Average of absolute deviations from the mean.", "=AVEDEV(A1:A10)"],
-                    ["DEVSQ", "=DEVSQ(num1, [num2], ...)", "Sum of squares of deviations from sample mean.", "=DEVSQ(A1:A10)"],
-                    ["GEOMEAN / HARMEAN", "=GEOMEAN(n1,...) | =HARMEAN(n1,...)", "Geometric mean and Harmonic mean.", "=GEOMEAN(A1:A5)"],
-                    ["TRIMMEAN", "=TRIMMEAN(array, percent)", "Mean excluding a percentage of extreme outliers.", "=TRIMMEAN(A1:A20, 0.2)"],
-                    ["FREQUENCY", "=FREQUENCY(data_array, bins_array)", "Counts how often values fall into intervals/bins.", "=FREQUENCY(A1:A50, C1:C5)"],
-                    ["CORREL / PEARSON", "=CORREL(array1, array2)", "Correlation coefficient (-1 to +1) between two sets.", "=CORREL(A1:A10, B1:B10)"],
-                    ["COVARIANCE.P / .S", "=COVARIANCE.S(array1, array2)", "Population or Sample covariance of two datasets.", "=COVARIANCE.S(A1:A10, B1:B10)"],
-                    ["SLOPE / INTERCEPT / RSQ", "=SLOPE(y,x) | =INTERCEPT(y,x) | =RSQ(y,x)", "Linear regression slope, y-intercept, and R-squared.", "=SLOPE(B1:B10, A1:A10)"],
-                    ["STEYX", "=STEYX(known_y, known_x)", "Standard error of predicted y-value in regression.", "=STEYX(B1:B10, A1:A10)"],
-                    ["FORECAST.LINEAR", "=FORECAST.LINEAR(x, known_y, known_x)", "Predicts a future value using linear regression.", "=FORECAST.LINEAR(13, B1:B12, A1:A12)"],
-                    ["FORECAST.ETS", "=FORECAST.ETS(target, values, timeline)", "Seasonal time-series forecasting (Exponential Smoothing).", "=FORECAST.ETS(A13, B1:B12, A1:A12)"],
-                    ["FORECAST.ETS.CONFINT / SEASONALITY / STAT", "=FORECAST.ETS.SEASONALITY(vals, timeline)", "Confidence interval, seasonality length & stats for ETS.", "=FORECAST.ETS.SEASONALITY(B1:B24, A1:A24)"],
-                    ["TREND / GROWTH", "=TREND(y, x, new_x) | =GROWTH(y, x, new_x)", "Linear or exponential trend values.", "=TREND(B1:B10, A1:A10, A11:A13)"],
-                    ["LINEST / LOGEST", "=LINEST(y, [x], [const], [stats])", "Full linear or exponential regression statistics array.", "=LINEST(B1:B10, A1:A10, TRUE, TRUE)"],
-                    ["STANDARDIZE", "=STANDARDIZE(x, mean, standard_dev)", "Returns normalized Z-score.", "=STANDARDIZE(85, 70, 10) → 1.5"],
-                    ["NORM.DIST / NORM.INV", "=NORM.DIST(x, mean, sd, cum)", "Normal distribution probability & inverse.", "=NORM.DIST(80, 70, 10, TRUE)"],
-                    ["NORM.S.DIST / NORM.S.INV", "=NORM.S.DIST(z, cum)", "Standard normal distribution (mean=0, sd=1).", "=NORM.S.DIST(1.96, TRUE)"],
-                    ["T.DIST / .2T / .RT / T.INV / T.TEST", "=T.TEST(arr1, arr2, tails, type)", "Student's t-distribution, inverse & t-test p-value.", "=T.TEST(A1:A10, B1:B10, 2, 2)"],
-                    ["CHISQ.DIST / .INV / .TEST", "=CHISQ.TEST(actual_range, expected_range)", "Chi-squared distribution, inverse & independence test.", "=CHISQ.TEST(A1:B3, D1:E3)"],
-                    ["F.DIST / .INV / .TEST", "=F.TEST(array1, array2)", "F-probability distribution, inverse & F-test.", "=F.TEST(A1:A10, B1:B10)"],
-                    ["Z.TEST", "=Z.TEST(array, x, [sigma])", "One-tailed probability value of a z-test.", "=Z.TEST(A1:A20, 50)"],
-                    ["BINOM.DIST / .RANGE / .INV", "=BINOM.DIST(s, trials, prob, cum)", "Binomial distribution probability & inverse.", "=BINOM.DIST(3, 10, 0.5, FALSE)"],
-                    ["NEGBINOM.DIST / HYPGEOM.DIST", "=HYPGEOM.DIST(s, n_s, p_s, n_p, cum)", "Negative binomial & hypergeometric distributions.", "=HYPGEOM.DIST(1, 4, 8, 20, FALSE)"],
-                    ["POISSON.DIST / EXPON.DIST", "=POISSON.DIST(x, mean, cum)", "Poisson & Exponential distributions.", "=POISSON.DIST(2, 5, FALSE)"],
-                    ["BETA.DIST / .INV / GAMMA.DIST / .INV", "=GAMMA(num) | =GAMMALN.PRECISE(x)", "Beta & Gamma distributions and Gamma functions.", "=GAMMA(5) → 24"],
-                    ["LOGNORM.DIST / .INV / WEIBULL.DIST", "=WEIBULL.DIST(x, alpha, beta, cum)", "Lognormal & Weibull reliability distributions.", "=WEIBULL.DIST(105, 20, 100, TRUE)"],
-                    ["CONFIDENCE.NORM / .T", "=CONFIDENCE.NORM(alpha, sd, size)", "Confidence interval margin for a population mean.", "=CONFIDENCE.NORM(0.05, 2.5, 50)"],
-                    ["KURT / SKEW / SKEW.P", "=KURT(n1,...) | =SKEW(n1,...)", "Kurtosis (tailedness) and Skewness (asymmetry).", "=SKEW(A1:A20)"],
-                    ["PERMUT / PERMUTATIONA", "=PERMUT(num, chosen) | =PERMUTATIONA(n, c)", "Permutations without / with repetition.", "=PERMUT(5, 2) → 20"],
-                    ["PROB / PHI / GAUSS / FISHER / FISHERINV", "=PROB(x_range, prob_range, lower, [upper])", "Probability between limits, density, & Fisher transform.", "=GAUSS(1.96) → 0.475"]
-                ]
+                heading: "6. Lookup & Reference Functions (Classic & Modern)",
+                text: "• =XLOOKUP(lookup_val, lookup_array, return_array, [if_not_found], [match_mode], [search_mode]) — Modern replacement for VLOOKUP/HLOOKUP; searches left, right, up, or down. Example: =XLOOKUP(E2, A2:A50, C2:C50, \"Not Found\")\n" +
+                      "• =XMATCH(lookup_val, lookup_array, [match_mode], [search_mode]) — Returns relative position of an item (modern MATCH).\n" +
+                      "• =VLOOKUP(lookup_val, table_array, col_index_num, [range_lookup]) — Vertical search in leftmost column; use FALSE (0) for exact match.\n" +
+                      "• =HLOOKUP(lookup_val, table_array, row_index_num, [range_lookup]) — Horizontal search in top row.\n" +
+                      "• =LOOKUP(lookup_val, lookup_vector, [result_vector]) — Legacy approximate lookup (requires sorted data).\n" +
+                      "• =INDEX(array, row_num, [column_num]) — Returns value/reference at the intersection of row and column. Example: =INDEX(A2:C10, 3, 2)\n" +
+                      "• =MATCH(lookup_val, lookup_array, [match_type]) — Returns position of an item (0 = exact). Often paired as INDEX/MATCH.\n" +
+                      "• =CHOOSE(index_num, value1, [value2], ...) — Picks a value from a list by position number. Example: =CHOOSE(2, \"Red\", \"Green\", \"Blue\") -> \"Green\"\n" +
+                      "• =OFFSET(reference, rows, cols, [height], [width]) — Returns a dynamic reference shifted from a starting cell.\n" +
+                      "• =INDIRECT(ref_text, [a1]) — Converts a text string into a live cell reference. Example: =INDIRECT(\"A\" & B1)\n" +
+                      "• =ROW([reference]) / =ROWS(array) — Returns row number / counts total rows in a range.\n" +
+                      "• =COLUMN([reference]) / =COLUMNS(array) — Returns column number / counts total columns in a range.\n" +
+                      "• =ADDRESS(row_num, col_num, [abs_num], [a1], [sheet_text]) — Builds a cell address as text. Example: =ADDRESS(1, 1) -> \"$A$1\"\n" +
+                      "• =AREAS(reference) — Returns count of separate areas in a reference.\n" +
+                      "• =TRANSPOSE(array) — Flips rows into columns and columns into rows.\n" +
+                      "• =HYPERLINK(link_location, [friendly_name]) — Creates a clickable link to a webpage, file, or cell.\n" +
+                      "• =FORMULATEXT(reference) — Displays the actual formula inside another cell as readable text.\n" +
+                      "• =GETPIVOTDATA(data_field, pivot_table, [field1, item1], ...) — Pulls specific summary data from a PivotTable.\n" +
+                      "• =RTD(progID, server, topic1, ...) — Retrieves real-time data from a COM automation server.\n" +
+                      "• =IMAGE(source, [alt_text], [sizing], [height], [width]) — Inserts an image from a URL directly inside a cell (Excel 365).\n" +
+                      "• =STOCKHISTORY(stock, start_date, [end_date], [interval], ...) — Pulls historical stock/currency prices (Excel 365).",
+                shortcut: "Use XLOOKUP instead of VLOOKUP whenever available — it never breaks when columns move!"
             },
             {
-                heading: "7. Financial Functions (43 Functions)",
-                text: "Calculate Loan EMIs, SIP/investment returns, NPV, IRR, asset depreciation, and bond yields.",
-                shortcut: "For Monthly EMI: divide annual rate by 12 and multiply years by 12",
-                formulas: [
-                    ["PMT", "=PMT(rate, nper, pv, [fv], [type])", "Calculates fixed loan EMI / periodic payment.", "=PMT(10%/12, 60, -500000)"],
-                    ["IPMT", "=IPMT(rate, per, nper, pv, [fv], [type])", "Interest portion of a specific payment period.", "=IPMT(10%/12, 1, 60, -500000)"],
-                    ["PPMT", "=PPMT(rate, per, nper, pv, [fv], [type])", "Principal portion of a specific payment period.", "=PPMT(10%/12, 1, 60, -500000)"],
-                    ["CUMIPMT", "=CUMIPMT(rate, nper, pv, start, end, type)", "Cumulative interest paid between two periods.", "=CUMIPMT(10%/12, 60, 500000, 1, 12, 0)"],
-                    ["CUMPRINC", "=CUMPRINC(rate, nper, pv, start, end, type)", "Cumulative principal paid between two periods.", "=CUMPRINC(10%/12, 60, 500000, 1, 12, 0)"],
-                    ["ISPMT", "=ISPMT(rate, per, nper, pv)", "Interest paid for an even-principal-payment loan.", "=ISPMT(10%/12, 1, 36, 100000)"],
-                    ["FV", "=FV(rate, nper, pmt, [pv], [type])", "Future Value of an investment/SIP.", "=FV(12%/12, 120, -5000)"],
-                    ["FVSCHEDULE", "=FVSCHEDULE(principal, schedule)", "Future value after a series of changing interest rates.", "=FVSCHEDULE(10000, {0.08,0.09,0.1})"],
-                    ["PV", "=PV(rate, nper, pmt, [fv], [type])", "Present Value of future periodic payments.", "=PV(8%/12, 60, -10000)"],
-                    ["NPV", "=NPV(rate, val1, [val2], ...)", "Net Present Value of evenly spaced cash flows.", "=NPV(10%, B2:B6) + B1"],
-                    ["XNPV", "=XNPV(rate, values, dates)", "Net Present Value for irregular cash flow dates.", "=XNPV(10%, B1:B5, A1:A5)"],
-                    ["IRR", "=IRR(values, [guess])", "Internal Rate of Return for periodic cash flows.", "=IRR(A1:A6)"],
-                    ["XIRR", "=XIRR(values, dates, [guess])", "Annualized return for irregular dates (Mutual Funds/SIP).", "=XIRR(B1:B10, A1:A10)"],
-                    ["MIRR", "=MIRR(values, finance_rate, reinvest_rate)", "Modified Internal Rate of Return.", "=MIRR(A1:A6, 10%, 12%)"],
-                    ["RATE", "=RATE(nper, pmt, pv, [fv], [type])", "Interest rate per period of an annuity/loan.", "=RATE(60, -10624, 500000)*12"],
-                    ["NPER", "=NPER(rate, pmt, pv, [fv], [type])", "Number of periods required to pay off a loan.", "=NPER(10%/12, -10000, 400000)"],
-                    ["PDURATION", "=PDURATION(rate, pv, fv)", "Number of periods for investment to reach target value.", "=PDURATION(10%, 10000, 20000)"],
-                    ["RRI", "=RRI(nper, pv, fv)", "Equivalent compound annual growth rate (CAGR).", "=RRI(5, 10000, 16105) → 10%"],
-                    ["EFFECT", "=EFFECT(nominal_rate, npery)", "Effective annual interest rate with compounding.", "=EFFECT(12%, 12) → 12.68%"],
-                    ["NOMINAL", "=NOMINAL(effect_rate, npery)", "Nominal annual interest rate from effective rate.", "=NOMINAL(12.68%, 12) → 12%"],
-                    ["SLN", "=SLN(cost, salvage, life)", "Straight-line depreciation per period.", "=SLN(50000, 5000, 5) → 9000"],
-                    ["SYD", "=SYD(cost, salvage, life, per)", "Sum-of-years' digits depreciation.", "=SYD(50000, 5000, 5, 1)"],
-                    ["DB", "=DB(cost, salvage, life, period, [month])", "Fixed-declining balance depreciation.", "=DB(50000, 5000, 5, 1)"],
-                    ["DDB", "=DDB(cost, salvage, life, period, [factor])", "Double-declining balance depreciation.", "=DDB(50000, 5000, 5, 1)"],
-                    ["VDB", "=VDB(cost, salvage, life, start, end)", "Variable declining balance depreciation.", "=VDB(50000, 5000, 5, 0, 1)"],
-                    ["AMORDEGRC / AMORLINC", "=AMORLINC(cost, purch, first, salv, per, rate)", "French accounting system depreciation.", "=AMORLINC(2400, A1, B1, 300, 1, 0.15)"],
-                    ["ACCRINT / ACCRINTM", "=ACCRINT(issue, first, settle, rate, par, freq)", "Accrued interest for periodic / maturity securities.", "=ACCRINT(A1, B1, C1, 8%, 1000, 2)"],
-                    ["PRICE / PRICEDISC / PRICEMAT", "=PRICE(settle, mat, rate, yld, redemp, freq)", "Price per $100 face value of a security/bond.", "=PRICE(A1, B1, 6%, 5.5%, 100, 2)"],
-                    ["YIELD / YIELDDISC / YIELDMAT", "=YIELD(settle, mat, rate, pr, redemp, freq)", "Annual yield of a bond or discounted security.", "=YIELD(A1, B1, 6%, 98, 100, 2)"],
-                    ["ODDFPRICE / ODDFYIELD / ODDLPRICE / ODDLYIELD", "=ODDFPRICE(settle, mat, issue, first, ...)", "Price & yield for bonds with odd first/last periods.", "=ODDFPRICE(A1,B1,C1,D1,8%,7%,100,2)"],
-                    ["DURATION / MDURATION", "=DURATION(settle, mat, coupon, yld, freq)", "Macaulay & Modified duration of a bond.", "=DURATION(A1, B1, 8%, 9%, 2)"],
-                    ["DISC / INTRATE / RECEIVED", "=DISC(settle, mat, pr, redemption, [basis])", "Discount rate, interest rate & maturity amount.", "=DISC(A1, B1, 97.5, 100)"],
-                    ["TBILLEQ / TBILLPRICE / TBILLYIELD", "=TBILLPRICE(settle, mat, discount)", "Treasury bill bond-equivalent yield, price, and yield.", "=TBILLPRICE(A1, B1, 5.2%)"],
-                    ["COUPDAYBS / COUPDAYS / COUPDAYSNC", "=COUPDAYS(settle, mat, freq, [basis])", "Days in coupon period (before, total, next).", "=COUPDAYS(A1, B1, 2)"],
-                    ["COUPNCD / COUPNUM / COUPPCD", "=COUPNUM(settle, mat, freq, [basis])", "Next/previous coupon date & number of coupons.", "=COUPNUM(A1, B1, 2)"],
-                    ["DOLLARDE / DOLLARFR", "=DOLLARDE(fractional_dollar, fraction)", "Converts fractional & decimal dollar prices.", "=DOLLARDE(1.02, 16) → 1.125"]
-                ]
+                heading: "7. Dynamic Array & Data Shaping Functions (Excel 365 / 2021+)",
+                text: "Dynamic array formulas automatically spill results into neighboring cells without Ctrl+Shift+Enter:\n\n" +
+                      "FILTERING, SORTING & DEDUPLICATION:\n" +
+                      "• =FILTER(array, include, [if_empty]) — Extracts rows matching conditions. Example: =FILTER(A2:C50, C2:C50=\"Pass\", \"None\")\n" +
+                      "• =SORT(array, [sort_index], [sort_order], [by_col]) — Dynamically sorts a table (1 = Asc, -1 = Desc).\n" +
+                      "• =SORTBY(array, by_array1, [sort_order1], ...) — Sorts a range based on values in another range.\n" +
+                      "• =UNIQUE(array, [by_col], [exactly_once]) — Extracts a clean list of unique values without duplicates.\n\n" +
+                      "STACKING, RESHAPING & SLICING ARRAYS:\n" +
+                      "• =VSTACK(array1, [array2], ...) — Stacks multiple ranges vertically into one list.\n" +
+                      "• =HSTACK(array1, [array2], ...) — Joins multiple ranges side-by-side horizontally.\n" +
+                      "• =TOCOL(array, [ignore], [scan_by_col]) — Flattens a 2D table into a single vertical column.\n" +
+                      "• =TOROW(array, [ignore], [scan_by_col]) — Flattens a 2D table into a single horizontal row.\n" +
+                      "• =WRAPROWS(vector, wrap_count, [pad_with]) — Wraps a 1D list into rows of fixed width.\n" +
+                      "• =WRAPCOLS(vector, wrap_count, [pad_with]) — Wraps a 1D list into columns of fixed height.\n" +
+                      "• =TAKE(array, rows, [columns]) — Keeps first/last N rows or columns (use negative numbers for end).\n" +
+                      "• =DROP(array, rows, [columns]) — Removes first/last N rows or columns.\n" +
+                      "• =CHOOSECOLS(array, col_num1, [col_num2], ...) — Extracts specific columns in any order.\n" +
+                      "• =CHOOSEROWS(array, row_num1, [row_num2], ...) — Extracts specific rows in any order.\n" +
+                      "• =EXPAND(array, rows, [columns], [pad_with]) — Enlarges an array to specified dimensions.\n" +
+                      "• =TRIMRANGE(range, [trim_rows], [trim_cols]) — Trims blank leading/trailing rows and columns.\n\n" +
+                      "FORMULA-BASED PIVOT SUMMARIES:\n" +
+                      "• =GROUPBY(row_fields, values, function, [field_headers], [total_depth], ...) — Creates a live Pivot-style summary table via formula.\n" +
+                      "• =PIVOTBY(row_fields, col_fields, values, function, ...) — Creates a 2D row-and-column Pivot summary via formula.\n" +
+                      "• =PERCENTOF(data_subset, data_all) — Calculates percentage share of total (ideal inside GROUPBY/PIVOTBY).",
+                shortcut: "Reference an entire spilled formula result by adding # (e.g., =COUNTA(E2#))"
             },
             {
-                heading: "8. Information Functions (20 Functions)",
-                text: "Inspect cell types, detect blanks or errors, get sheet counts, and validate inputs before calculating.",
-                shortcut: "Combine ISBLANK or ISNUMBER inside IF() to prevent broken reports",
-                formulas: [
-                    ["ISBLANK", "=ISBLANK(value)", "TRUE if the referenced cell is completely empty.", "=IF(ISBLANK(A1), \"Empty\", A1)"],
-                    ["ISERROR", "=ISERROR(value)", "TRUE for ANY Excel error (#N/A, #DIV/0!, etc.).", "=ISERROR(A1/B1)"],
-                    ["ISERR", "=ISERR(value)", "TRUE for any error EXCEPT #N/A.", "=ISERR(A1)"],
-                    ["ISNA", "=ISNA(value)", "TRUE only if the error is #N/A.", "=ISNA(VLOOKUP(A1,B:C,2,0))"],
-                    ["ISNUMBER", "=ISNUMBER(value)", "TRUE if cell holds a number (or valid date).", "=ISNUMBER(SEARCH(\"a\", A1))"],
-                    ["ISTEXT", "=ISTEXT(value)", "TRUE if cell contains text.", "=ISTEXT(A1)"],
-                    ["ISNONTEXT", "=ISNONTEXT(value)", "TRUE if cell is not text (numbers, blanks, dates).", "=ISNONTEXT(A1)"],
-                    ["ISLOGICAL", "=ISLOGICAL(value)", "TRUE if value is boolean TRUE or FALSE.", "=ISLOGICAL(A1)"],
-                    ["ISFORMULA", "=ISFORMULA(reference)", "TRUE if the referenced cell contains a formula.", "=ISFORMULA(C10)"],
-                    ["ISREF", "=ISREF(value)", "TRUE if argument is a valid cell reference.", "=ISREF(A1)"],
-                    ["ISEVEN", "=ISEVEN(number)", "TRUE if number is even.", "=ISEVEN(4) → TRUE"],
-                    ["ISODD", "=ISODD(number)", "TRUE if number is odd.", "=ISODD(5) → TRUE"],
-                    ["TYPE", "=TYPE(value)", "Code for data type (1=Num, 2=Text, 4=Bool, 16=Err, 64=Arr).", "=TYPE(A1)"],
-                    ["ERROR.TYPE", "=ERROR.TYPE(error_val)", "Returns error code number (1=#NULL! to 8=#GETTING_DATA).", "=ERROR.TYPE(A1)"],
-                    ["CELL", "=CELL(info_type, [reference])", "Returns formatting, filename, address, or width of cell.", "=CELL(\"filename\", A1)"],
-                    ["INFO", "=INFO(type_text)", "Returns operating environment info (OS, directory, version).", "=INFO(\"system\")"],
-                    ["N", "=N(value)", "Converts value to a number (TRUE→1, text→0).", "=N(TRUE) → 1"],
-                    ["NA", "=NA()", "Intentionally generates #N/A (useful to hide chart points).", "=IF(A1=0, NA(), A1)"],
-                    ["SHEET", "=SHEET([value])", "Returns sheet index number of referenced sheet.", "=SHEET()"],
-                    ["SHEETS", "=SHEETS([reference])", "Returns total number of sheets in workbook.", "=SHEETS()"]
-                ]
+                heading: "8. Text & String Functions (Classic & Formatting)",
+                text: "JOINING & EXTRACTING TEXT:\n" +
+                      "• =CONCAT(text1, [text2], ...) — Joins ranges or text strings together (replaces CONCATENATE).\n" +
+                      "• =CONCATENATE(text1, [text2], ...) — Legacy function to join individual text strings.\n" +
+                      "• =TEXTJOIN(delimiter, ignore_empty, text1, ...) — Joins ranges with a separator. Example: =TEXTJOIN(\", \", TRUE, A1:A5)\n" +
+                      "• =LEFT(text, [num_chars]) — Extracts characters from the start. Example: =LEFT(\"Excel\", 2) -> \"Ex\"\n" +
+                      "• =RIGHT(text, [num_chars]) — Extracts characters from the end. Example: =RIGHT(\"Excel\", 3) -> \"cel\"\n" +
+                      "• =MID(text, start_num, num_chars) — Extracts text from the middle. Example: =MID(\"Excellent\", 3, 4) -> \"cell\"\n" +
+                      "• =LEN(text) — Counts total characters including spaces.\n\n" +
+                      "SEARCHING, REPLACING & CLEANING:\n" +
+                      "• =FIND(find_text, within_text, [start_num]) — Finds position of text (CASE-SENSITIVE, no wildcards).\n" +
+                      "• =SEARCH(find_text, within_text, [start_num]) — Finds position of text (case-insensitive, supports * and ?).\n" +
+                      "• =SUBSTITUTE(text, old_text, new_text, [instance_num]) — Replaces specific text matches.\n" +
+                      "• =REPLACE(old_text, start_num, num_chars, new_text) — Replaces text by position and length.\n" +
+                      "• =UPPER(text) / =LOWER(text) / =PROPER(text) — Converts to ALL CAPS, lowercase, or Title Case.\n" +
+                      "• =TRIM(text) — Removes extra leading, trailing, and duplicate spaces.\n" +
+                      "• =CLEAN(text) — Removes non-printable control characters from imported data.\n" +
+                      "• =EXACT(text1, text2) — Case-sensitive comparison returning TRUE or FALSE.\n" +
+                      "• =REPT(text, number_times) — Repeats text a set number of times. Example: =REPT(\"★\", 5)\n\n" +
+                      "CONVERTING & CHARACTER CODES:\n" +
+                      "• =TEXT(value, format_text) — Formats numbers/dates as text. Example: =TEXT(TODAY(), \"dd-mmm-yyyy\")\n" +
+                      "• =VALUE(text) — Converts a numeric text string into a real number.\n" +
+                      "• =NUMBERVALUE(text, [decimal_sep], [group_sep]) — Converts locale-specific number text to a number.\n" +
+                      "• =VALUETOTEXT(value, [format]) / =ARRAYTOTEXT(array, [format]) — Converts values or arrays into text.\n" +
+                      "• =FIXED(number, [decimals], [no_commas]) — Rounds and formats number as text.\n" +
+                      "• =DOLLAR(number, [decimals]) — Formats a number as currency text.\n" +
+                      "• =T(value) — Returns text if value is text, otherwise empty string \"\".\n" +
+                      "• =CHAR(number) / =CODE(text) — Converts ASCII code (1-255) to character and vice versa. Example: =CHAR(10) inserts a line break.\n" +
+                      "• =UNICHAR(number) / =UNICODE(text) — Converts Unicode number to character (including emojis) and vice versa.\n" +
+                      "• =ASC(text) / =DBCS(text) / =JIS(text) / =BAHTTEXT(number) / =PHONETIC(ref) — Asian language & currency text utilities.",
+                shortcut: "Use =TRIM(PROPER(A1)) to instantly clean messy names!"
             },
             {
-                heading: "9. Database Functions (12 Functions)",
-                text: "Run criteria-based queries directly on structured database tables using a separate criteria range.",
-                shortcut: "All Database functions share exact syntax: =DFUNC(database, field, criteria)",
-                formulas: [
-                    ["DSUM", "=DSUM(database, field, criteria)", "Sums values in a database column matching criteria range.", "=DSUM(A1:D50, \"Fees\", F1:G2)"],
-                    ["DAVERAGE", "=DAVERAGE(database, field, criteria)", "Averages matching records in a database column.", "=DAVERAGE(A1:D50, \"Marks\", F1:G2)"],
-                    ["DCOUNT", "=DCOUNT(database, field, criteria)", "Counts numeric cells in matching database records.", "=DCOUNT(A1:D50, \"Marks\", F1:G2)"],
-                    ["DCOUNTA", "=DCOUNTA(database, field, criteria)", "Counts non-blank cells in matching database records.", "=DCOUNTA(A1:D50, \"Name\", F1:G2)"],
-                    ["DMAX", "=DMAX(database, field, criteria)", "Maximum value among matching database records.", "=DMAX(A1:D50, \"Marks\", F1:G2)"],
-                    ["DMIN", "=DMIN(database, field, criteria)", "Minimum value among matching database records.", "=DMIN(A1:D50, \"Marks\", F1:G2)"],
-                    ["DGET", "=DGET(database, field, criteria)", "Extracts a single unique value matching criteria.", "=DGET(A1:D50, \"Phone\", F1:G2)"],
-                    ["DPRODUCT", "=DPRODUCT(database, field, criteria)", "Multiplies values in matching database records.", "=DPRODUCT(A1:D50, \"Qty\", F1:G2)"],
-                    ["DSTDEV", "=DSTDEV(database, field, criteria)", "Sample standard deviation of matching records.", "=DSTDEV(A1:D50, \"Marks\", F1:G2)"],
-                    ["DSTDEVP", "=DSTDEVP(database, field, criteria)", "Population standard deviation of matching records.", "=DSTDEVP(A1:D50, \"Marks\", F1:G2)"],
-                    ["DVAR", "=DVAR(database, field, criteria)", "Sample variance of matching records.", "=DVAR(A1:D50, \"Marks\", F1:G2)"],
-                    ["DVARP", "=DVARP(database, field, criteria)", "Population variance of matching records.", "=DVARP(A1:D50, \"Marks\", F1:G2)"]
-                ]
+                heading: "9. Modern Text Splitting, Regex & Translation Functions (Excel 365)",
+                text: "SMART TEXT SPLITTING:\n" +
+                      "• =TEXTBEFORE(text, delimiter, [instance_num], [match_mode], ...) — Extracts all text before a delimiter. Example: =TEXTBEFORE(\"rahul@gmail.com\", \"@\") -> \"rahul\"\n" +
+                      "• =TEXTAFTER(text, delimiter, [instance_num], [match_mode], ...) — Extracts all text after a delimiter. Example: =TEXTAFTER(\"rahul@gmail.com\", \"@\") -> \"gmail.com\"\n" +
+                      "• =TEXTSPLIT(text, col_delimiter, [row_delimiter], [ignore_empty], ...) — Splits one cell into multiple columns/rows dynamically. Example: =TEXTSPLIT(\"Red,Green,Blue\", \",\")\n\n" +
+                      "REGULAR EXPRESSIONS (REGEX):\n" +
+                      "• =REGEXTEST(text, pattern, [case_sensitivity]) — Returns TRUE if text matches a regex pattern (e.g., validating emails/phone numbers).\n" +
+                      "• =REGEXEXTRACT(text, pattern, [return_mode], [case_sensitivity]) — Extracts matching substrings using regex. Example: =REGEXEXTRACT(A1, \"[0-9]+\")\n" +
+                      "• =REGEXREPLACE(text, pattern, replacement, [occurrence], [case_sensitivity]) — Replaces text matching a regex pattern.\n\n" +
+                      "CLOUD LANGUAGE FUNCTIONS:\n" +
+                      "• =TRANSLATE(text, [source_language], [target_language]) — Translates text between languages via Microsoft Translator.\n" +
+                      "• =DETECTLANGUAGE(text) — Identifies the language code (e.g., \"en\", \"hi\") of text in a cell.",
+                shortcut: "Use =TEXTSPLIT(A1, \" \") to split Full Name into First & Last Name automatically"
             },
             {
-                heading: "10. Engineering Functions (40 Functions)",
-                text: "Unit conversions (kg/lbs, km/mi, °C/°F), binary/hexadecimal number systems, bitwise logic, complex numbers, and Bessel functions.",
-                shortcut: "CONVERT supports weight, distance, time, temperature, speed, area, and volume!",
-                formulas: [
-                    ["CONVERT", "=CONVERT(number, from_unit, to_unit)", "Converts a number from one measurement unit to another.", "=CONVERT(100, \"C\", \"F\") → 212"],
-                    ["BIN2DEC / BIN2HEX / BIN2OCT", "=BIN2DEC(num) | =BIN2HEX(n) | =BIN2OCT(n)", "Converts Binary to Decimal, Hexadecimal, or Octal.", "=BIN2DEC(1010) → 10"],
-                    ["DEC2BIN / DEC2HEX / DEC2OCT", "=DEC2BIN(num, [places])", "Converts Decimal to Binary, Hexadecimal, or Octal.", "=DEC2BIN(10) → \"1010\""],
-                    ["HEX2BIN / HEX2DEC / HEX2OCT", "=HEX2DEC(num)", "Converts Hexadecimal to Binary, Decimal, or Octal.", "=HEX2DEC(\"FF\") → 255"],
-                    ["OCT2BIN / OCT2DEC / OCT2HEX", "=OCT2DEC(num)", "Converts Octal to Binary, Decimal, or Hexadecimal.", "=OCT2DEC(17) → 15"],
-                    ["DELTA", "=DELTA(num1, [num2])", "Tests if two numbers are equal (returns 1 or 0).", "=DELTA(5, 5) → 1"],
-                    ["GESTEP", "=GESTEP(number, [step])", "Tests if number >= step threshold (returns 1 or 0).", "=GESTEP(5, 4) → 1"],
-                    ["BITAND / BITOR / BITXOR", "=BITAND(n1, n2) | =BITOR(n1, n2) | =BITXOR(n1, n2)", "Bitwise AND, OR, and XOR of two integers.", "=BITAND(5, 3) → 1"],
-                    ["BITLSHIFT / BITRSHIFT", "=BITLSHIFT(num, shift) | =BITRSHIFT(num, shift)", "Shifts bits left or right by specified amount.", "=BITLSHIFT(4, 2) → 16"],
-                    ["COMPLEX", "=COMPLEX(real_num, i_num, [suffix])", "Creates a complex number text (a + bi).", "=COMPLEX(3, 4) → \"3+4i\""],
-                    ["IMREAL / IMAGINARY", "=IMREAL(inumber) | =IMAGINARY(inumber)", "Extracts real or imaginary coefficient.", "=IMAGINARY(\"3+4i\") → 4"],
-                    ["IMABS / IMARGUMENT / IMCONJUGATE", "=IMABS(inumber) | =IMCONJUGATE(inumber)", "Modulus, phase angle, or conjugate of complex number.", "=IMABS(\"3+4i\") → 5"],
-                    ["IMSUM / IMSUB / IMPRODUCT / IMDIV", "=IMSUM(in1, in2) | =IMPRODUCT(in1, in2)", "Add, subtract, multiply, or divide complex numbers.", "=IMSUM(\"3+4i\", \"1+2i\") → \"4+6i\""],
-                    ["IMPOWER / IMSQRT / IMEXP / IMLN / IMLOG10 / IMLOG2", "=IMPOWER(inumber, n) | =IMSQRT(inumber)", "Powers, roots, exponentials & logs of complex numbers.", "=IMPOWER(\"1+i\", 2) → \"2i\""],
-                    ["IMSIN / IMCOS / IMTAN / IMSINH / IMCOSH / IMCSC / IMSEC / IMCOT", "=IMSIN(inumber) | =IMCOS(inumber)", "Trigonometric & hyperbolic functions for complex numbers.", "=IMCOS(\"1+i\")"],
-                    ["ERF / ERF.PRECISE / ERFC / ERFC.PRECISE", "=ERF(lower, [upper]) | =ERFC(x)", "Error function & complementary error function.", "=ERF(0.745)"],
-                    ["BESSELI / BESSELJ / BESSELK / BESSELY", "=BESSELJ(x, n)", "Modified and regular Bessel functions.", "=BESSELJ(1.9, 2)"]
-                ]
+                heading: "10. Date & Time Functions",
+                text: "Excel stores dates as serial numbers (Jan 1, 1900 = 1) and times as decimals (12:00 PM = 0.5).\n\n" +
+                      "CURRENT DATE & BUILDING DATES:\n" +
+                      "• =TODAY() — Current date (updates automatically every day).\n" +
+                      "• =NOW() — Current date and exact time.\n" +
+                      "• =DATE(year, month, day) — Combines separate numbers into a valid date. Example: =DATE(2026, 8, 15)\n" +
+                      "• =TIME(hour, minute, second) — Builds a valid time value. Example: =TIME(14, 30, 0) -> 2:30 PM\n" +
+                      "• =DATEVALUE(date_text) / =TIMEVALUE(time_text) — Converts text dates/times into real Excel date/time numbers.\n\n" +
+                      "EXTRACTING PARTS OF DATE & TIME:\n" +
+                      "• =DAY(serial_num) / =MONTH(serial_num) / =YEAR(serial_num) — Extracts day (1-31), month (1-12), or year.\n" +
+                      "• =HOUR(serial_num) / =MINUTE(serial_num) / =SECOND(serial_num) — Extracts hour (0-23), minute, or second.\n" +
+                      "• =WEEKDAY(serial_num, [return_type]) — Returns day of week number (1=Sun to 7=Sat by default).\n" +
+                      "• =WEEKNUM(serial_num, [return_type]) — Returns week number of the year (1-53).\n" +
+                      "• =ISOWEEKNUM(date) — Returns ISO 8601 standard week number.\n\n" +
+                      "DATE CALCULATIONS & WORKING DAYS:\n" +
+                      "• =DATEDIF(start_date, end_date, unit) — Hidden gem for age/tenure! Units: \"Y\" (years), \"M\" (months), \"D\" (days), \"YM\", \"MD\". Example: =DATEDIF(A1, TODAY(), \"Y\")\n" +
+                      "• =DAYS(end_date, start_date) — Exact number of days between two dates.\n" +
+                      "• =DAYS360(start_date, end_date, [method]) — Days between dates based on a 360-day financial year.\n" +
+                      "• =EDATE(start_date, months) — Shifts a date forward or backward by exact months. Example: =EDATE(A1, 6)\n" +
+                      "• =EOMONTH(start_date, months) — Returns the last day of the month N months away. Example: =EOMONTH(TODAY(), 0)\n" +
+                      "• =NETWORKDAYS(start_date, end_date, [holidays]) — Counts working days (Mon-Fri) excluding optional holidays.\n" +
+                      "• =NETWORKDAYS.INTL(start_date, end_date, [weekend], [holidays]) — Counts working days with custom weekends (e.g., Sunday-only = 11).\n" +
+                      "• =WORKDAY(start_date, days, [holidays]) — Finds a future/past date skipping weekends & holidays.\n" +
+                      "• =WORKDAY.INTL(start_date, days, [weekend], [holidays]) — Same as WORKDAY with custom weekend days.\n" +
+                      "• =YEARFRAC(start_date, end_date, [basis]) — Returns exact fraction of a year between two dates.",
+                shortcut: "Ctrl + ; (Insert static today's date) | Ctrl + Shift + ; (Insert static current time)"
             },
             {
-                heading: "11. Cube Functions (7 Functions)",
-                text: "Query OLAP data cubes and Power Pivot Data Models directly inside worksheet cells.",
-                shortcut: "Convert any Data Model PivotTable to Cube formulas via PivotTable Analyze > OLAP Tools",
-                formulas: [
-                    ["CUBEVALUE", "=CUBEVALUE(conn, [member_expr1], ...)", "Fetches an aggregated value from a Data Model / OLAP cube.", "=CUBEVALUE(\"ThisWorkbookDataModel\", \"[Measures].[Total]\")"],
-                    ["CUBEMEMBER", "=CUBEMEMBER(conn, member_expr, [caption])", "Defines a member or tuple from a cube.", "=CUBEMEMBER(\"Sales\", \"[Time].[2026]\")"],
-                    ["CUBEMEMBERPROPERTY", "=CUBEMEMBERPROPERTY(conn, member, prop)", "Returns value of a property for a cube member.", "=CUBEMEMBERPROPERTY(\"Sales\", A1, \"Email\")"],
-                    ["CUBERANKEDMEMBER", "=CUBERANKEDMEMBER(conn, set_expr, rank)", "Returns nth/ranked member in a cube set.", "=CUBERANKEDMEMBER(\"Sales\", $A$1, 1)"],
-                    ["CUBESET", "=CUBESET(conn, set_expr, [caption], [sort])", "Defines a calculated set of members or tuples.", "=CUBESET(\"Sales\", \"[Product].Children\")"],
-                    ["CUBESETCOUNT", "=CUBESETCOUNT(set)", "Returns total number of items in a CUBESET.", "=CUBESETCOUNT(A1)"],
-                    ["CUBEKPIMEMBER", "=CUBEKPIMEMBER(conn, kpi_name, kpi_prop)", "Returns Key Performance Indicator (KPI) property.", "=CUBEKPIMEMBER(\"Sales\", \"Profit\", 1)"]
-                ]
+                heading: "11. Statistical Functions — Counting, Averages, Min/Max & Ranking",
+                text: "COUNTING FUNCTIONS:\n" +
+                      "• =COUNT(val1, [val2], ...) — Counts cells containing numbers only.\n" +
+                      "• =COUNTA(val1, [val2], ...) — Counts all non-empty cells (text, numbers, dates).\n" +
+                      "• =COUNTBLANK(range) — Counts completely empty cells in a range.\n" +
+                      "• =COUNTIF(range, criteria) — Counts cells matching 1 condition. Example: =COUNTIF(B2:B50, \"Present\")\n" +
+                      "• =COUNTIFS(range1, crit1, range2, crit2, ...) — Counts cells matching multiple conditions.\n\n" +
+                      "AVERAGES & CENTRAL TENDENCY:\n" +
+                      "• =AVERAGE(num1, [num2], ...) — Arithmetic mean of numbers.\n" +
+                      "• =AVERAGEA(val1, [val2], ...) — Average including text (as 0) and TRUE (as 1).\n" +
+                      "• =AVERAGEIF(range, criteria, [avg_range]) — Average of cells matching 1 condition.\n" +
+                      "• =AVERAGEIFS(avg_range, range1, crit1, ...) — Average of cells matching multiple conditions.\n" +
+                      "• =MEDIAN(num1, ...) — Middle value in a sorted dataset.\n" +
+                      "• =MODE.SNGL(num1, ...) / =MODE.MULT(num1, ...) — Most frequently occurring number(s).\n" +
+                      "• =TRIMMEAN(array, percent) — Mean after excluding extreme top/bottom outliers.\n" +
+                      "• =GEOMEAN(num1, ...) / =HARMEAN(num1, ...) — Geometric mean / Harmonic mean.\n" +
+                      "• =AVEDEV(num1, ...) — Average of absolute deviations from the mean.\n\n" +
+                      "MIN, MAX, RANKING & PERCENTILES:\n" +
+                      "• =MAX(num1, ...) / =MIN(num1, ...) — Largest / Smallest number.\n" +
+                      "• =MAXA(val1, ...) / =MINA(val1, ...) — Max / Min including logical values and text.\n" +
+                      "• =MAXIFS(max_range, range1, crit1, ...) / =MINIFS(min_range, range1, crit1, ...) — Max / Min matching conditions.\n" +
+                      "• =LARGE(array, k) / =SMALL(array, k) — Returns the k-th largest or smallest value. Example: =LARGE(A1:A20, 2) gives 2nd highest.\n" +
+                      "• =RANK.EQ(number, ref, [order]) — Rank of a number (ties get same rank).\n" +
+                      "• =RANK.AVG(number, ref, [order]) — Rank of a number (ties get averaged rank).\n" +
+                      "• =PERCENTILE.INC(array, k) / =PERCENTILE.EXC(array, k) — k-th percentile (inclusive 0..1 / exclusive 0..1).\n" +
+                      "• =PERCENTRANK.INC(array, x) / =PERCENTRANK.EXC(array, x) — Percentage rank of a value in a dataset.\n" +
+                      "• =QUARTILE.INC(array, quart) / =QUARTILE.EXC(array, quart) — Returns 1st, 2nd (median), or 3rd quartile.\n" +
+                      "• =FREQUENCY(data_array, bins_array) — Counts how often values fall into numeric buckets/bins.",
+                shortcut: "Use =COUNTIF(A:A, A2)>1 to instantly spot duplicate entries!"
             },
             {
-                heading: "12. Web & Compatibility Functions (22 Functions)",
-                text: "Interact with web APIs/XML and understand legacy compatibility formulas still found in older workbooks.",
-                shortcut: "Prefer modern .S / .P / .EQ equivalents over older compatibility functions in new sheets",
-                formulas: [
-                    ["ENCODEURL", "=ENCODEURL(text)", "Returns a URL-encoded text string for web links.", "=ENCODEURL(\"New Delhi\") → \"New%20Delhi\""],
-                    ["WEBSERVICE", "=WEBSERVICE(url)", "Fetches raw data from a web API URL (Windows Excel).", "=WEBSERVICE(\"https://api.example.com/rate\")"],
-                    ["FILTERXML", "=FILTERXML(xml, xpath)", "Extracts specific data from XML using XPath.", "=FILTERXML(A1, \"//price\")"],
-                    ["RANK", "=RANK(number, ref, [order])", "Compatibility version of RANK.EQ.", "=RANK(B2, $B$2:$B$20)"],
-                    ["STDEV / STDEVP", "=STDEV(n1,...) | =STDEVP(n1,...)", "Compatibility versions of STDEV.S and STDEV.P.", "=STDEV(A1:A10)"],
-                    ["VAR / VARP", "=VAR(n1,...) | =VARP(n1,...)", "Compatibility versions of VAR.S and VAR.P.", "=VAR(A1:A10)"],
-                    ["MODE", "=MODE(num1, [num2], ...)", "Compatibility version of MODE.SNGL.", "=MODE(A1:A10)"],
-                    ["PERCENTILE / PERCENTRANK", "=PERCENTILE(arr, k) | =PERCENTRANK(arr, x)", "Compatibility versions of PERCENTILE.INC / PERCENTRANK.INC.", "=PERCENTILE(A1:A20, 0.75)"],
-                    ["QUARTILE", "=QUARTILE(array, quart)", "Compatibility version of QUARTILE.INC.", "=QUARTILE(A1:A20, 1)"],
-                    ["CEILING / FLOOR", "=CEILING(num, sig) | =FLOOR(num, sig)", "Compatibility versions of CEILING.MATH / FLOOR.MATH.", "=CEILING(14, 5) → 15"],
-                    ["FORECAST", "=FORECAST(x, known_y, known_x)", "Compatibility version of FORECAST.LINEAR.", "=FORECAST(10, B1:B9, A1:A9)"],
-                    ["NORMDIST / NORMINV / NORMSDIST / NORMSINV", "=NORMDIST(x, mean, sd, cum)", "Compatibility versions of NORM.DIST / NORM.S.DIST.", "=NORMDIST(80, 70, 10, TRUE)"],
-                    ["TDIST / TINV / TTEST", "=TTEST(arr1, arr2, tails, type)", "Compatibility versions of T.DIST / T.INV / T.TEST.", "=TTEST(A1:A10, B1:B10, 2, 2)"],
-                    ["CHIDIST / CHIINV / CHITEST", "=CHITEST(actual, expected)", "Compatibility versions of CHISQ functions.", "=CHITEST(A1:B2, D1:E2)"],
-                    ["FDIST / FINV / FTEST", "=FTEST(array1, array2)", "Compatibility versions of F.DIST / F.TEST.", "=FTEST(A1:A10, B1:B10)"],
-                    ["ZTEST / CONFIDENCE", "=ZTEST(arr, x) | =CONFIDENCE(alpha, sd, size)", "Compatibility versions of Z.TEST / CONFIDENCE.NORM.", "=CONFIDENCE(0.05, 2, 50)"],
-                    ["BINOMDIST / CRITBINOM / HYPGEOMDIST / NEGBINOMDIST", "=BINOMDIST(s, trials, p, cum)", "Compatibility versions of binomial/hypergeometric functions.", "=BINOMDIST(2, 5, 0.5, FALSE)"],
-                    ["BETADIST / BETAINV / GAMMADIST / GAMMAINV", "=GAMMADIST(x, alpha, beta, cum)", "Compatibility versions of BETA / GAMMA functions.", "=GAMMADIST(10, 9, 2, FALSE)"],
-                    ["EXPONDIST / LOGNORMDIST / LOGINV / POISSON / WEIBULL", "=POISSON(x, mean, cum)", "Compatibility versions of modern .DIST functions.", "=POISSON(3, 5, TRUE)"],
-                    ["COVAR", "=COVAR(array1, array2)", "Compatibility version of COVARIANCE.P.", "=COVAR(A1:A10, B1:B10)"],
-                    ["CALL / REGISTER.ID", "=REGISTER.ID(module, proc, [type])", "Advanced DLL external code calling (legacy).", "=REGISTER.ID(\"Kernel32\", \"GetTickCount\")"],
-                    ["SQL.REQUEST / EUROCONVERT", "=EUROCONVERT(num, src, target)", "Legacy add-in currency/SQL conversion.", "=EUROCONVERT(100, \"DEM\", \"EUR\")"]
-                ]
+                heading: "12. Statistical Functions — Variance, Regression, Forecasting & Distributions",
+                text: "SPREAD, CORRELATION & LINEAR REGRESSION:\n" +
+                      "• =STDEV.S(num1, ...) / =STDEV.P(num1, ...) — Sample / Population Standard Deviation.\n" +
+                      "• =STDEVA(val1, ...) / =STDEVPA(val1, ...) — Standard deviation including text/logicals.\n" +
+                      "• =VAR.S(num1, ...) / =VAR.P(num1, ...) — Sample / Population Variance.\n" +
+                      "• =VARA(val1, ...) / =VARPA(val1, ...) — Variance including text/logicals.\n" +
+                      "• =DEVSQ(num1, ...) — Sum of squares of deviations from the sample mean.\n" +
+                      "• =CORREL(array1, array2) / =PEARSON(array1, array2) — Correlation coefficient (-1 to +1).\n" +
+                      "• =COVARIANCE.P(arr1, arr2) / =COVARIANCE.S(arr1, arr2) — Population / Sample covariance.\n" +
+                      "• =RSQ(known_y, known_x) — R-squared (coefficient of determination).\n" +
+                      "• =SLOPE(known_y, known_x) / =INTERCEPT(known_y, known_x) / =STEYX(known_y, known_x) — Linear line slope, y-intercept, and standard error.\n" +
+                      "• =LINEST(known_y, [known_x], [const], [stats]) / =LOGEST(...) — Full linear / exponential regression statistics.\n" +
+                      "• =TREND(known_y, [known_x], [new_x], [const]) / =GROWTH(...) — Predicts values along linear / exponential curve.\n\n" +
+                      "FORECASTING (TIME SERIES):\n" +
+                      "• =FORECAST.LINEAR(x, known_y, known_x) — Predicts a future y-value using linear regression.\n" +
+                      "• =FORECAST.ETS(target_date, values, timeline, [seasonality], ...) — Exponential Triple Smoothing forecast with seasonality.\n" +
+                      "• =FORECAST.ETS.CONFINT(...) / =FORECAST.ETS.SEASONALITY(...) / =FORECAST.ETS.STAT(...) — ETS confidence interval, seasonal length, and stats.\n\n" +
+                      "PROBABILITY DISTRIBUTIONS & HYPOTHESIS TESTS:\n" +
+                      "• =NORM.DIST(x, mean, std, cum) / =NORM.INV(p, mean, std) — Normal distribution & inverse.\n" +
+                      "• =NORM.S.DIST(z, cum) / =NORM.S.INV(p) — Standard normal distribution (mean 0, sd 1).\n" +
+                      "• =STANDARDIZE(x, mean, std) — Returns Z-score.\n" +
+                      "• =CONFIDENCE.NORM(alpha, std, size) / =CONFIDENCE.T(alpha, std, size) — Confidence interval margin.\n" +
+                      "• =SKEW(num1, ...) / =SKEW.P(num1, ...) / =KURT(num1, ...) — Distribution skewness and kurtosis.\n" +
+                      "• =PROB(x_range, prob_range, lower, [upper]) — Probability values lie between two limits.\n" +
+                      "• =FISHER(x) / =FISHERINV(y) / =GAUSS(z) / =PHI(x) — Fisher transform and standard normal density/CDF helpers.\n" +
+                      "• =BINOM.DIST(...) / =BINOM.DIST.RANGE(...) / =BINOM.INV(...) / =NEGBINOM.DIST(...) — Binomial distributions.\n" +
+                      "• =HYPGEOM.DIST(...) / =POISSON.DIST(...) / =EXPON.DIST(...) / =WEIBULL.DIST(...) — Discrete & reliability distributions.\n" +
+                      "• =BETA.DIST(...) / =BETA.INV(...) / =GAMMA(x) / =GAMMA.DIST(...) / =GAMMA.INV(...) / =GAMMALN(x) / =GAMMALN.PRECISE(x)\n" +
+                      "• =LOGNORM.DIST(...) / =LOGNORM.INV(...) — Lognormal distribution.\n" +
+                      "• =CHISQ.DIST(...) / =CHISQ.DIST.RT(...) / =CHISQ.INV(...) / =CHISQ.INV.RT(...) / =CHISQ.TEST(actual, expected) — Chi-square tests.\n" +
+                      "• =T.DIST(...) / =T.DIST.2T(...) / =T.DIST.RT(...) / =T.INV(...) / =T.INV.2T(...) / =T.TEST(arr1, arr2, tails, type) — Student's t-tests.\n" +
+                      "• =F.DIST(...) / =F.DIST.RT(...) / =F.INV(...) / =F.INV.RT(...) / =F.TEST(arr1, arr2) — F-distribution & variance test.\n" +
+                      "• =Z.TEST(array, x, [sigma]) — One-tailed P-value of a Z-test.",
+                shortcut: "Remember: Use .S for Sample data and .P for entire Population data"
             },
             {
-                heading: "13. Formula Operators, References & Error Codes (20 Essentials)",
-                text: "Every symbol used to build formulas and every Excel error message decoded so you can fix mistakes in seconds.",
-                shortcut: "Press Ctrl + ` (backtick) to show ALL formulas on your sheet at once!",
-                formulas: [
-                    ["+  -  *  /", "=A1+B1 | =A1-B1 | =A1*B1 | =A1/B1", "Add, Subtract, Multiply, Divide.", "=(A1+B1)*2"],
-                    ["^ (Caret)", "=base^exponent", "Raises a number to a power.", "=5^2 → 25"],
-                    ["& (Ampersand)", "=text1 & text2", "Joins (concatenates) text strings.", "=A1 & \" \" & B1"],
-                    ["=  <>  >  <  >=  <=", "=A1<>B1", "Comparison operators (<> means Not Equal To).", "=IF(A1<>\"\", \"Filled\", \"Blank\")"],
-                    ["$ (Absolute Lock)", "=$A$1 | =$A1 | =A$1", "Locks column and/or row when copying formulas.", "=B2*$E$1"],
-                    [":  ,  (space)", "=SUM(A1:A10, C1:C10)", "Range (:), Union (,), and Intersection (space).", "=SUM(A1:A5, B1:B5)"],
-                    ["* and ? (Wildcards)", "=*text* | =?at", "* matches any characters; ? matches 1 character.", "=COUNTIF(A1:A50, \"*Sharma*\")"],
-                    ["# (Spill Operator)", "=A1#", "References the entire dynamic spill range from A1.", "=SUM(A1#)"],
-                    ["@ (Implicit Intersection)", "=@Table1[Marks]", "Returns a single value from the current row.", "=@A1:A10"],
-                    ["#DIV/0!", "Division by Zero Error", "Formula tried to divide by 0 or an empty cell.", "Fix: =IFERROR(A1/B1, 0)"],
-                    ["#VALUE!", "Wrong Data Type Error", "Math attempted on text (e.g., =\"Hello\" + 5).", "Fix: Check for text/spaces in number cells"],
-                    ["#NAME?", "Unrecognized Name Error", "Misspelled formula name or missing quotes on text.", "Fix: Check spelling (=SUM not =SUMM)"],
-                    ["#REF!", "Invalid Cell Reference", "A row, column, or sheet used in formula was deleted.", "Fix: Press Ctrl+Z or re-select valid range"],
-                    ["#N/A", "Value Not Available", "VLOOKUP/XLOOKUP/MATCH couldn't find the item.", "Fix: Wrap in =IFNA(..., \"Not Found\")"],
-                    ["#NUM!", "Invalid Number Error", "Impossible math (e.g., =SQRT(-9)) or too huge.", "Fix: Check inputs for negative/invalid values"],
-                    ["#NULL!", "Incorrect Range Operator", "Missing comma or colon between two ranges.", "Fix: Change =SUM(A1:A5 B1:B5) to comma"],
-                    ["#SPILL!", "Blocked Spill Range", "Dynamic array output blocked by data in nearby cells.", "Fix: Clear cells below/right of the formula"],
-                    ["#CALC!", "Calculation Error", "Empty array result (e.g., FILTER found 0 matches).", "Fix: Add [if_empty] fallback argument"],
-                    ["#####", "Column Too Narrow / Neg Date", "Number doesn't fit column width, or negative date.", "Fix: Double-click column edge to auto-fit"],
-                    ["Circular Reference", "Formula Refers to Itself", "Cell A1 contains =SUM(A1:A5) creating an infinite loop.", "Fix: Exclude the formula cell from its range"]
-                ]
+                heading: "13. Financial Functions — Loans (EMI), Investments & Cash Flows",
+                text: "LOANS & EMI CALCULATIONS:\n" +
+                      "• =PMT(rate, nper, pv, [fv], [type]) — Calculates fixed monthly loan EMI. Example: =PMT(10%/12, 60, -500000)\n" +
+                      "• =PPMT(rate, per, nper, pv, [fv], [type]) — Principal portion of a specific loan payment.\n" +
+                      "• =IPMT(rate, per, nper, pv, [fv], [type]) — Interest portion of a specific loan payment.\n" +
+                      "• =CUMIPMT(rate, nper, pv, start_period, end_period, type) — Total cumulative interest paid between two periods.\n" +
+                      "• =CUMPRINC(rate, nper, pv, start_period, end_period, type) — Total cumulative principal paid between two periods.\n" +
+                      "• =ISPMT(rate, per, nper, pv) — Interest paid on an even-principal loan.\n\n" +
+                      "TIME VALUE OF MONEY & INVESTMENTS:\n" +
+                      "• =PV(rate, nper, pmt, [fv], [type]) — Present Value of a loan or investment.\n" +
+                      "• =FV(rate, nper, pmt, [pv], [type]) — Future Value of recurring SIP/FD investments. Example: =FV(12%/12, 120, -5000)\n" +
+                      "• =FVSCHEDULE(principal, schedule) — Future value after applying a series of varying compound interest rates.\n" +
+                      "• =NPER(rate, pmt, pv, [fv], [type]) — Total number of payment periods required.\n" +
+                      "• =RATE(nper, pmt, pv, [fv], [type], [guess]) — Interest rate per period of an annuity.\n" +
+                      "• =RRI(nper, pv, fv) — Equivalent CAGR / growth rate for an investment.\n" +
+                      "• =PDURATION(rate, pv, fv) — Periods required for an investment to reach a target value.\n" +
+                      "• =EFFECT(nominal_rate, npery) — Effective annual interest rate from compounding.\n" +
+                      "• =NOMINAL(effect_rate, npery) — Nominal annual interest rate.\n\n" +
+                      "PROJECT EVALUATION (CASH FLOWS):\n" +
+                      "• =NPV(rate, val1, [val2], ...) — Net Present Value of periodic cash flows.\n" +
+                      "• =XNPV(rate, values, dates) — Net Present Value for irregular cash flow dates.\n" +
+                      "• =IRR(values, [guess]) — Internal Rate of Return for periodic cash flows.\n" +
+                      "• =MIRR(values, finance_rate, reinvest_rate) — Modified IRR accounting for financing & reinvestment rates.\n" +
+                      "• =XIRR(values, dates, [guess]) — Internal Rate of Return for irregular dates (best for SIP/stock portfolio returns).",
+                shortcut: "For monthly EMI: divide annual rate by 12 and multiply years by 12!"
+            },
+            {
+                heading: "14. Financial Functions — Depreciation, Bonds & Securities",
+                text: "ASSET DEPRECIATION:\n" +
+                      "• =SLN(cost, salvage, life) — Straight-line depreciation per period.\n" +
+                      "• =SYD(cost, salvage, life, per) — Sum-of-years' digits depreciation.\n" +
+                      "• =DB(cost, salvage, life, period, [month]) — Fixed-declining balance depreciation.\n" +
+                      "• =DDB(cost, salvage, life, period, [factor]) — Double-declining balance depreciation.\n" +
+                      "• =VDB(cost, salvage, life, start_period, end_period, [factor], [no_switch]) — Variable declining balance depreciation.\n" +
+                      "• =AMORDEGRC(...) / =AMORLINC(...) — French accounting depreciation methods.\n\n" +
+                      "BONDS, COUPONS & TREASURY BILLS:\n" +
+                      "• =ACCRINT(...) / =ACCRINTM(...) — Accrued interest for periodic / maturity-paying securities.\n" +
+                      "• =PRICE(...) / =PRICEDISC(...) / =PRICEMAT(...) — Price per $100 face value of standard, discounted, or maturity securities.\n" +
+                      "• =YIELD(...) / =YIELDDISC(...) / =YIELDMAT(...) — Yield on periodic, discounted, or maturity securities.\n" +
+                      "• =DURATION(...) / =MDURATION(...) — Macaulay duration / Modified Macauley duration of a bond.\n" +
+                      "• =DISC(...) / =INTRATE(...) / =RECEIVED(...) — Discount rate, interest rate, and maturity payout of fully invested securities.\n" +
+                      "• =COUPDAYBS(...) / =COUPDAYS(...) / =COUPDAYSNC(...) — Coupon period day counts.\n" +
+                      "• =COUPNCD(...) / =COUPPCD(...) / =COUPNUM(...) — Next/previous coupon dates and remaining coupon count.\n" +
+                      "• =ODDFPRICE(...) / =ODDFYIELD(...) / =ODDLPRICE(...) / =ODDLYIELD(...) — Price and yield for odd first/last coupon periods.\n" +
+                      "• =TBILLEQ(settlement, maturity, discount) / =TBILLPRICE(...) / =TBILLYIELD(...) — Treasury bill bond-equivalent yield, price, and yield.\n" +
+                      "• =DOLLARDE(fractional_dollar, fraction) / =DOLLARFR(decimal_dollar, fraction) — Converts fractional bond prices to/from decimals.",
+                shortcut: "In financial formulas, money you pay out is negative (-) and money you receive is positive (+)"
+            },
+            {
+                heading: "15. Information Functions (Inspecting Cell Types & Errors)",
+                text: "IS-FUNCTIONS (Return TRUE or FALSE):\n" +
+                      "• =ISBLANK(value) — TRUE if cell is completely empty.\n" +
+                      "• =ISNUMBER(value) — TRUE if cell contains a number or date.\n" +
+                      "• =ISTEXT(value) — TRUE if cell contains text.\n" +
+                      "• =ISNONTEXT(value) — TRUE if cell is not text (includes blanks and numbers).\n" +
+                      "• =ISLOGICAL(value) — TRUE if cell contains TRUE or FALSE.\n" +
+                      "• =ISFORMULA(reference) — TRUE if cell contains a formula.\n" +
+                      "• =ISERROR(value) — TRUE for ANY error (#N/A, #VALUE!, #REF!, #DIV/0!, #NUM!, #NAME?, #NULL!).\n" +
+                      "• =ISERR(value) — TRUE for any error EXCEPT #N/A.\n" +
+                      "• =ISNA(value) — TRUE specifically for #N/A error.\n" +
+                      "• =ISREF(value) — TRUE if value is a valid cell reference.\n" +
+                      "• =ISEVEN(number) / =ISODD(number) — TRUE if number is even / odd.\n\n" +
+                      "METADATA & UTILITY FUNCTIONS:\n" +
+                      "• =ERROR.TYPE(error_val) — Returns numeric ID of an error (1=#NULL!, 2=#DIV/0!, 3=#VALUE!, 4=#REF!, 5=#NAME?, 6=#NUM!, 7=#N/A).\n" +
+                      "• =TYPE(value) — Returns data type code (1=Number, 2=Text, 4=Logical, 16=Error, 64=Array).\n" +
+                      "• =N(value) — Converts value to a number (TRUE->1, text->0, dates->serial).\n" +
+                      "• =NA() — Deliberately returns #N/A error (useful to skip blank points in charts).\n" +
+                      "• =CELL(info_type, [reference]) — Returns cell metadata like \"filename\", \"address\", \"format\", \"width\".\n" +
+                      "• =INFO(type_text) — Returns operating system, directory, or Excel version info.\n" +
+                      "• =SHEET([value]) / =SHEETS([reference]) — Returns current sheet index number / total sheets in workbook.",
+                shortcut: "Pair ISNUMBER with SEARCH to check if a cell contains a keyword: =ISNUMBER(SEARCH(\"Pass\", A1))"
+            },
+            {
+                heading: "16. Database Functions (D-Functions)",
+                text: "Database functions perform calculations on structured tables using a separate Criteria Range (supporting complex AND/OR rules).\n" +
+                      "Syntax for all: =DFUNCTION(database, field, criteria)\n\n" +
+                      "• =DSUM(database, field, criteria) — Sums numbers in a column matching the criteria table.\n" +
+                      "• =DAVERAGE(database, field, criteria) — Averages numbers matching criteria.\n" +
+                      "• =DCOUNT(database, field, criteria) — Counts cells with numbers matching criteria.\n" +
+                      "• =DCOUNTA(database, field, criteria) — Counts non-blank cells matching criteria.\n" +
+                      "• =DGET(database, field, criteria) — Extracts a single unique record matching criteria (errors if multiple match).\n" +
+                      "• =DMAX(database, field, criteria) — Maximum value matching criteria.\n" +
+                      "• =DMIN(database, field, criteria) — Minimum value matching criteria.\n" +
+                      "• =DPRODUCT(database, field, criteria) — Multiplies values matching criteria.\n" +
+                      "• =DSTDEV(database, field, criteria) / =DSTDEVP(...) — Sample / Population standard deviation of matching records.\n" +
+                      "• =DVAR(database, field, criteria) / =DVARP(...) — Sample / Population variance of matching records.",
+                shortcut: "Place multiple criteria on the same row for AND logic, or different rows for OR logic!"
+            },
+            {
+                heading: "17. Engineering Functions (Units, Binary/Hex, Bitwise & Complex Numbers)",
+                text: "UNIT CONVERSION:\n" +
+                      "• =CONVERT(number, from_unit, to_unit) — Converts weight, distance, time, temperature, data, speed, pressure, etc. Example: =CONVERT(100, \"C\", \"F\") -> 212 | =CONVERT(5, \"km\", \"mi\")\n\n" +
+                      "NUMBER BASE CONVERSIONS (Binary, Octal, Decimal, Hexadecimal):\n" +
+                      "• =BIN2DEC(num) / =BIN2OCT(num, [places]) / =BIN2HEX(num, [places])\n" +
+                      "• =DEC2BIN(num, [places]) / =DEC2OCT(num, [places]) / =DEC2HEX(num, [places])\n" +
+                      "• =OCT2BIN(num, [places]) / =OCT2DEC(num) / =OCT2HEX(num, [places])\n" +
+                      "• =HEX2BIN(num, [places]) / =HEX2DEC(num) / =HEX2OCT(num, [places])\n\n" +
+                      "BITWISE, STEP, ERROR & BESSEL FUNCTIONS:\n" +
+                      "• =BITAND(num1, num2) / =BITOR(num1, num2) / =BITXOR(num1, num2) — Bitwise logical operations.\n" +
+                      "• =BITLSHIFT(num, shift) / =BITRSHIFT(num, shift) — Bitwise left / right shift.\n" +
+                      "• =DELTA(num1, [num2]) — Returns 1 if two numbers are equal, else 0.\n" +
+                      "• =GESTEP(number, [step]) — Returns 1 if number >= step, else 0.\n" +
+                      "• =ERF(lower, [upper]) / =ERF.PRECISE(x) / =ERFC(x) / =ERFC.PRECISE(x) — Error & complementary error functions.\n" +
+                      "• =BESSELI(x, n) / =BESSELJ(x, n) / =BESSELK(x, n) / =BESSELY(x, n) — Modified & standard Bessel functions.\n\n" +
+                      "COMPLEX NUMBERS (a + bi):\n" +
+                      "• =COMPLEX(real_num, i_num, [suffix]) — Creates a complex number string like \"3+4i\".\n" +
+                      "• =IMREAL(inumber) / =IMAGINARY(inumber) — Extracts real / imaginary coefficient.\n" +
+                      "• =IMABS(inumber) / =IMARGUMENT(inumber) / =IMCONJUGATE(inumber) — Modulus, angle (radians), and conjugate.\n" +
+                      "• =IMSUM(...) / =IMSUB(in1, in2) / =IMPRODUCT(...) / =IMDIV(in1, in2) — Complex arithmetic.\n" +
+                      "• =IMPOWER(in, n) / =IMSQRT(in) / =IMEXP(in) / =IMLN(in) / =IMLOG10(in) / =IMLOG2(in) — Complex powers & logs.\n" +
+                      "• =IMSIN / =IMCOS / =IMTAN / =IMCSC / =IMSEC / =IMCOT / =IMSINH / =IMCOSH / =IMCSCH / =IMSECH — Complex trigonometry.",
+                shortcut: "Try =CONVERT(10, \"kg\", \"lbm\") or =DEC2BIN(255) for instant engineering conversions"
+            },
+            {
+                heading: "18. Cube & Web Functions",
+                text: "CUBE FUNCTIONS (For Power Pivot / Data Model & OLAP Databases):\n" +
+                      "• =CUBEVALUE(connection, [member_expr1], ...) — Pulls an aggregated value from the Data Model/OLAP cube.\n" +
+                      "• =CUBEMEMBER(connection, member_expr, [caption]) — Fetches a specific member or tuple from a cube.\n" +
+                      "• =CUBEMEMBERPROPERTY(connection, member_expr, property) — Returns a property of a cube member.\n" +
+                      "• =CUBERANKEDMEMBER(connection, set_expr, rank, [caption]) — Returns the nth / top-ranked member in a set.\n" +
+                      "• =CUBESET(connection, set_expr, [caption], [sort_order], [sort_by]) — Defines a calculated set of members.\n" +
+                      "• =CUBESETCOUNT(set) — Returns total number of items in a cube set.\n" +
+                      "• =CUBEKPIMEMBER(connection, kpi_name, kpi_property, [caption]) — Returns a Key Performance Indicator (KPI) property.\n\n" +
+                      "WEB FUNCTIONS (Desktop Windows Excel):\n" +
+                      "• =WEBSERVICE(url) — Fetches raw text/XML/JSON data from a web API URL.\n" +
+                      "• =FILTERXML(xml, xpath) — Extracts specific elements from XML text using XPath queries.\n" +
+                      "• =ENCODEURL(text) — Converts text into URL-safe percent-encoded strings (spaces become %20).",
+                shortcut: "In a Data Model PivotTable, go to PivotTable Analyze > OLAP Tools > Convert to Formulas to see CUBE formulas automatically!"
+            },
+            {
+                heading: "19. Compatibility, Legacy & Double-Byte (DBCS) Functions",
+                text: "Excel retains older function names so workbooks created in Excel 2007 or earlier continue to work. Prefer their modern dot-version equivalents (shown in brackets) for new sheets:\n\n" +
+                      "COMPATIBILITY STATISTICAL & MATH FUNCTIONS:\n" +
+                      "• =STDEV / =STDEVP -> Use STDEV.S / STDEV.P\n" +
+                      "• =VAR / =VARP -> Use VAR.S / VAR.P\n" +
+                      "• =RANK -> Use RANK.EQ or RANK.AVG\n" +
+                      "• =MODE -> Use MODE.SNGL or MODE.MULT\n" +
+                      "• =PERCENTILE / =PERCENTRANK / =QUARTILE -> Use .INC or .EXC versions\n" +
+                      "• =CEILING / =FLOOR -> Use CEILING.MATH / FLOOR.MATH\n" +
+                      "• =FORECAST -> Use FORECAST.LINEAR\n" +
+                      "• =COVAR -> Use COVARIANCE.P\n" +
+                      "• =CONFIDENCE -> Use CONFIDENCE.NORM\n" +
+                      "• =NORMDIST / =NORMINV / =NORMSDIST / =NORMSINV -> Use NORM.DIST / NORM.INV / NORM.S.DIST / NORM.S.INV\n" +
+                      "• =BINOMDIST / =CRITBINOM / =NEGBINOMDIST -> Use BINOM.DIST / BINOM.INV / NEGBINOM.DIST\n" +
+                      "• =BETADIST / =BETAINV / =GAMMADIST / =GAMMAINV -> Use BETA.DIST / BETA.INV / GAMMA.DIST / GAMMA.INV\n" +
+                      "• =CHIDIST / =CHIINV / =CHITEST -> Use CHISQ.DIST.RT / CHISQ.INV.RT / CHISQ.TEST\n" +
+                      "• =FDIST / =FINV / =FTEST -> Use F.DIST.RT / F.INV.RT / F.TEST\n" +
+                      "• =TDIST / =TINV / =TTEST / =ZTEST -> Use T.DIST / T.INV.2T / T.TEST / Z.TEST\n" +
+                      "• =EXPONDIST / =HYPGEOMDIST / =LOGINV / =LOGNORMDIST / =POISSON / =WEIBULL -> Use dot (.DIST / .INV) versions\n\n" +
+                      "DOUBLE-BYTE CHARACTER SET (DBCS) TEXT FUNCTIONS (For Japanese/Chinese/Korean):\n" +
+                      "• =LEFTB / =RIGHTB / =MIDB / =LENB / =FINDB / =SEARCHB / =REPLACEB — Byte-count equivalents of LEFT, RIGHT, MID, LEN, FIND, SEARCH, and REPLACE.",
+                shortcut: "Look for the yellow warning triangle icon next to legacy functions in Excel's autocomplete list"
             }
         ]
     }
