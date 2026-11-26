@@ -232,6 +232,137 @@
             p, ul, li, .shortcut-box { page-break-inside: avoid; }
             .shortcut-box { border: 1px solid #000 !important; background: transparent !important; color: #000 !important; }
             kbd { border: 1px solid #000 !important; box-shadow: none !important; background: transparent !important; }
+            .fx-toolbar, .fx-copy-btn, .fx-chips { display: none !important; }
+            .fx-hero { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #000 !important; box-shadow: none !important; }
+            .fx-hero p, .fx-stat { color: #000 !important; border: 1px solid #94a3b8 !important; background: #fff !important; }
+            .fx-section { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: auto !important; }
+            .fx-grid { display: block !important; }
+            .fx-card { break-inside: avoid !important; margin-bottom: 10px !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+
+        /* --- Chapter 18: Interactive Formula Hub Styling --- */
+        .fx-hub { max-width: 1200px; margin: 0 auto; animation: fadeIn 0.4s ease forwards; pointer-events: auto; }
+        .fx-hero {
+            background: linear-gradient(135deg, #064e3b 0%, #107c41 55%, #16a34a 100%);
+            color: #ffffff; border-radius: 16px; padding: 34px 36px; margin-bottom: 24px;
+            box-shadow: 0 12px 28px rgba(16, 124, 65, 0.22); position: relative; overflow: hidden;
+        }
+        .fx-hero::after {
+            content: "fx"; position: absolute; right: 24px; bottom: -22px;
+            font-size: 8.5rem; font-weight: 800; font-style: italic; opacity: 0.1; pointer-events: none;
+        }
+        .fx-hero h1 { margin: 0 0 8px 0; font-size: 2.1rem; font-weight: 800; color: #fff; border: none; padding: 0; }
+        .fx-hero p { margin: 0 0 20px 0; color: #dcfce7; font-size: 1.05rem; max-width: 680px; line-height: 1.5; }
+        .fx-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+        .fx-stat {
+            background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25); padding: 7px 14px;
+            border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: #fff;
+        }
+
+        .fx-toolbar {
+            position: sticky; top: 0; z-index: 20; background: rgba(248, 250, 252, 0.94);
+            backdrop-filter: blur(10px); padding: 14px 0 12px 0; margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        .fx-search-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .fx-search-wrap { position: relative; flex: 1; min-width: 240px; }
+        .fx-search-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; }
+        .fx-search {
+            width: 100%; padding: 12px 16px 12px 42px; font-size: 0.98rem; font-family: inherit;
+            border: 2px solid var(--border); border-radius: 12px; background: #fff; color: var(--text-main);
+            outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .fx-search:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(16, 124, 65, 0.12); }
+        .fx-count {
+            background: var(--primary-light); color: var(--primary); font-weight: 700;
+            font-size: 0.85rem; padding: 10px 16px; border-radius: 10px; white-space: nowrap;
+        }
+
+        .fx-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+        .fx-chip {
+            background: #fff; border: 1px solid var(--border); color: var(--text-muted);
+            padding: 7px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+            cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 0.2s;
+        }
+        .fx-chip:hover { border-color: var(--primary); color: var(--primary); background: #f0fdf4; }
+        .fx-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(16,124,65,0.22); }
+
+        .fx-section {
+            background: #fff; border: 1px solid var(--border); border-radius: 16px;
+            padding: 26px 28px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+        }
+        .fx-sec-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--primary-light); flex-wrap: wrap;
+        }
+        .fx-sec-title { display: flex; align-items: center; gap: 12px; }
+        .fx-sec-icon {
+            width: 42px; height: 42px; border-radius: 12px; background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;
+        }
+        .fx-sec-title h2 { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
+        .fx-sec-badge {
+            background: #f1f5f9; color: var(--text-muted); font-size: 0.8rem;
+            font-weight: 700; padding: 5px 12px; border-radius: 999px;
+        }
+
+        .fx-intro {
+            background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 16px;
+            border-radius: 0 10px 10px 0; color: #334155; font-size: 0.96rem; line-height: 1.6; margin-bottom: 16px;
+        }
+        .fx-group { margin-bottom: 18px; }
+        .fx-group:last-of-type { margin-bottom: 6px; }
+        .fx-subgroup {
+            font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--primary); background: #f0fdf4; display: inline-block;
+            padding: 5px 12px; border-radius: 8px; margin: 4px 0 12px 0; border: 1px solid #bbf7d0;
+        }
+
+        .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+        .fx-card {
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;
+            display: flex; flex-direction: column; gap: 8px; transition: all 0.2s ease;
+            border-top: 3px solid #22c55e;
+        }
+        .fx-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); border-color: #86efac; border-top-color: var(--primary); }
+        .fx-card.fx-card-err { border-top-color: #ef4444; }
+        .fx-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .fx-syntax {
+            font-family: 'Consolas', 'Courier New', monospace; font-size: 0.9rem; font-weight: 700;
+            color: #065f46; background: #ecfdf5; border: 1px solid #bbf7d0;
+            padding: 5px 9px; border-radius: 7px; word-break: break-word; line-height: 1.4;
+        }
+        .fx-syntax.fx-syntax-err { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+        .fx-copy-btn {
+            background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; font-size: 0.74rem;
+            font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+            flex-shrink: 0; font-family: inherit; transition: all 0.18s;
+        }
+        .fx-copy-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .fx-copy-btn.copied { background: #16a34a; color: #fff; border-color: #16a34a; }
+        .fx-desc { font-size: 0.93rem; color: #334155; line-height: 1.55; }
+        .fx-example {
+            font-size: 0.84rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a;
+            padding: 6px 10px; border-radius: 8px; font-family: 'Consolas', 'Courier New', monospace; word-break: break-word;
+        }
+        .fx-example strong { font-family: 'Inter', sans-serif; color: #b45309; }
+
+        .fx-tip {
+            margin-top: 16px; background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 100%);
+            border: 1px solid #86efac; border-radius: 10px; padding: 12px 16px;
+            display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: #065f46;
+        }
+        .fx-empty {
+            display: none; text-align: center; padding: 50px 20px; background: #fff;
+            border-radius: 16px; border: 1px dashed #cbd5e1; color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .fx-hero { padding: 24px 20px; }
+            .fx-hero h1 { font-size: 1.55rem; }
+            .fx-section { padding: 18px 16px; }
+            .fx-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -438,6 +569,15 @@
             // Normal Content Loading
             const chapter = excelBookData[index];
 
+            // Interactive Formula Explorer UI for Chapter 18 only (all other chapters unchanged)
+            if (chapter.id === 'chapter18') {
+                renderFormulaHub(chapter);
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.add('collapsed');
+                }
+                return;
+            }
+
             let htmlContent = `
             <div class="content-wrapper">
                 <div class="note-section allow-select">
@@ -467,6 +607,205 @@
             if(window.innerWidth <= 768) {
                 sidebar.classList.add('collapsed');
             }
+        }
+
+        // --- Formula Explorer Helpers (Used only by Chapter 18) ---
+        let fxActiveCat = 'all';
+
+        function fxEscape(str) {
+            return String(str || '')
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"')
+                .replace(/'/g, ''');
+        }
+
+        function renderFormulaHub(chapter) {
+            fxActiveCat = 'all';
+            const catIcons = ['⚡','➕','🎯','📐','🧠','🔍','🚀','🔤','✨','📅','📊','📈','💰','🏛️','ℹ️','🗄️','⚙️','🌐','🕰️'];
+            let totalCards = 0;
+            let chipsHtml = `<button class="fx-chip active" onclick="fxSelectCat('all', this)">All Categories</button>`;
+            let sectionsHtml = '';
+
+            chapter.topics.forEach((topic, tIdx) => {
+                const icon = catIcons[tIdx % catIcons.length];
+                const shortChip = topic.heading.replace(/^\d+\.\s*/, '').split('(')[0].split('—')[0].trim();
+                chipsHtml += `<button class="fx-chip" onclick="fxSelectCat('${tIdx}', this)">${icon} ${fxEscape(shortChip)}</button>`;
+
+                const lines = topic.text.split('\n').map(l => l.trim()).filter(Boolean);
+                let bodyHtml = '';
+                let inGroup = false;
+                let secCardCount = 0;
+
+                lines.forEach(line => {
+                    const isBullet = line.startsWith('• ');
+                    const isSubhead = !isBullet && /^[A-Z]{2,}.*:$/.test(line);
+
+                    if (isSubhead) {
+                        if (inGroup) { bodyHtml += `</div></div>`; inGroup = false; }
+                        bodyHtml += `<div class="fx-group"><div class="fx-subgroup">${fxEscape(line.replace(/:$/, ''))}</div><div class="fx-grid">`;
+                        inGroup = true;
+                    } else if (isBullet) {
+                        if (!inGroup) { bodyHtml += `<div class="fx-group"><div class="fx-grid">`; inGroup = true; }
+                        const raw = line.slice(2).trim();
+                        let syntax = raw, desc = '', example = '';
+
+                        if (raw.includes(' — ')) {
+                            const idx = raw.indexOf(' — ');
+                            syntax = raw.slice(0, idx).trim();
+                            desc = raw.slice(idx + 3).trim();
+                        } else if (raw.includes(' -> ')) {
+                            const idx = raw.indexOf(' -> ');
+                            syntax = raw.slice(0, idx).trim();
+                            desc = 'Modern upgrade: ' + raw.slice(idx + 4).trim();
+                        } else if (raw.includes(': ') && !raw.startsWith('=')) {
+                            const idx = raw.indexOf(': ');
+                            syntax = raw.slice(0, idx).trim();
+                            desc = raw.slice(idx + 2).trim();
+                        }
+
+                        if (desc.includes('Example:')) {
+                            const eIdx = desc.indexOf('Example:');
+                            example = desc.slice(eIdx + 8).trim();
+                            desc = desc.slice(0, eIdx).trim();
+                        }
+
+                        const isErr = syntax.startsWith('#');
+                        const canCopy = syntax.startsWith('=');
+                        const copyText = canCopy ? syntax.split(' / ')[0].trim() : '';
+                        const searchBlob = (syntax + ' ' + desc + ' ' + example + ' ' + topic.heading).toLowerCase();
+
+                        bodyHtml += `
+                        <div class="fx-card ${isErr ? 'fx-card-err' : ''}" data-search="${fxEscape(searchBlob)}">
+                            <div class="fx-card-top">
+                                <div class="fx-syntax ${isErr ? 'fx-syntax-err' : ''}">${fxEscape(syntax)}</div>
+                                ${canCopy ? `<button class="fx-copy-btn" data-copy="${fxEscape(copyText)}" onclick="fxCopyFormula(this)">📋 Copy</button>` : ''}
+                            </div>
+                            ${desc ? `<div class="fx-desc">${fxEscape(desc)}</div>` : ''}
+                            ${example ? `<div class="fx-example"><strong>💡 Example:</strong> ${fxEscape(example)}</div>` : ''}
+                        </div>`;
+
+                        secCardCount++;
+                        totalCards++;
+                    } else {
+                        if (inGroup) { bodyHtml += `</div></div>`; inGroup = false; }
+                        bodyHtml += `<div class="fx-intro">${fxEscape(line)}</div>`;
+                    }
+                });
+
+                if (inGroup) bodyHtml += `</div></div>`;
+
+                sectionsHtml += `
+                <section class="fx-section" data-cat="${tIdx}">
+                    <div class="fx-sec-head">
+                        <div class="fx-sec-title">
+                            <div class="fx-sec-icon">${icon}</div>
+                            <h2>${fxEscape(topic.heading)}</h2>
+                        </div>
+                        <span class="fx-sec-badge">${secCardCount} Entries</span>
+                    </div>
+                    ${bodyHtml}
+                    ${topic.shortcut ? `<div class="fx-tip"><span>💡</span><div><strong>Pro Tip:</strong> ${fxEscape(topic.shortcut)}</div></div>` : ''}
+                </section>`;
+            });
+
+            contentDisplay.innerHTML = `
+            <div class="fx-hub">
+                <div class="fx-hero">
+                    <h1>${fxEscape(chapter.title)}</h1>
+                    <p>Search, browse, and copy every Microsoft Excel formula — from basic math and VLOOKUP to EMI calculations, Dynamic Arrays, and Regex.</p>
+                    <div class="fx-stats">
+                        <span class="fx-stat">📚 ${chapter.topics.length} Categories</span>
+                        <span class="fx-stat">🧮 ${totalCards}+ Formula Cards</span>
+                        <span class="fx-stat">📋 1-Click Copy</span>
+                    </div>
+                </div>
+
+                <div class="fx-toolbar">
+                    <div class="fx-search-row">
+                        <div class="fx-search-wrap">
+                            <span>🔍</span>
+                            <input type="text" id="fx-search-input" class="fx-search" placeholder="Search any formula or topic (e.g. VLOOKUP, EMI, IF, DATE, SUMIFS, #REF!)..." oninput="fxFilterFormulas()">
+                        </div>
+                        <div class="fx-count" id="fx-count-badge">Showing ${totalCards} items</div>
+                    </div>
+                    <div class="fx-chips">${chipsHtml}</div>
+                </div>
+
+                <div id="fx-sections-wrap">${sectionsHtml}</div>
+                <div id="fx-empty" class="fx-empty">
+                    <div style="font-size:2.5rem; margin-bottom:8px;">🔎</div>
+                    <h3 style="margin:0 0 6px 0; color:var(--text-main);">No matching formulas found</h3>
+                    <p style="margin:0;">Try searching a different keyword like <strong>SUM</strong>, <strong>XLOOKUP</strong>, <strong>DATE</strong>, or click <strong>All Categories</strong>.</p>
+                </div>
+            </div>`;
+            contentDisplay.scrollTop = 0;
+        }
+
+        function fxSelectCat(cat, btn) {
+            fxActiveCat = cat;
+            document.querySelectorAll('.fx-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            fxFilterFormulas();
+        }
+
+        function fxFilterFormulas() {
+            const input = document.getElementById('fx-search-input');
+            const query = input ? input.value.trim().toLowerCase() : '';
+            let totalVisible = 0;
+
+            document.querySelectorAll('.fx-section').forEach(sec => {
+                const catMatch = (fxActiveCat === 'all' || sec.dataset.cat === fxActiveCat);
+                if (!catMatch) {
+                    sec.style.display = 'none';
+                    return;
+                }
+
+                let secVisible = 0;
+                sec.querySelectorAll('.fx-group').forEach(grp => {
+                    let grpVisible = 0;
+                    grp.querySelectorAll('.fx-card').forEach(card => {
+                        const match = !query || card.dataset.search.includes(query);
+                        card.style.display = match ? '' : 'none';
+                        if (match) { grpVisible++; secVisible++; totalVisible++; }
+                    });
+                    grp.style.display = grpVisible > 0 ? '' : 'none';
+                });
+
+                sec.querySelectorAll('.fx-intro').forEach(intro => {
+                    intro.style.display = query ? 'none' : '';
+                });
+
+                sec.style.display = secVisible > 0 ? '' : 'none';
+            });
+
+            const badge = document.getElementById('fx-count-badge');
+            if (badge) badge.textContent = query ? `${totalVisible} matches found` : `Showing ${totalVisible} items`;
+
+            const empty = document.getElementById('fx-empty');
+            if (empty) empty.style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+
+        function fxCopyFormula(btn) {
+            const text = btn.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            const orig = btn.innerHTML;
+            btn.innerHTML = '✓ Copied';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.classList.remove('copied');
+            }, 1400);
         }
 
         function checkPassword(index) {
