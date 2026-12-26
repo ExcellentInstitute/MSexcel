@@ -755,8 +755,9 @@
         <img id="lightbox-img" src="" alt="Enlarged view" onclick="toggleZoom(event)">
     </div>
 
-    <script src="excel-data.js"></script>
-    <script src="excel-deep-data.js"></script>
+    <script src="excel-data.js?v=2"></script>
+    <script src="excel-deep-data.js?v=2"></script>
+    
         <script>
         const navContainer = document.getElementById('nav-container');
         const contentDisplay = document.getElementById('content-display');
@@ -779,9 +780,11 @@
         function isMobileApp() {
             const search = window.location.search || '';
             const hash = window.location.hash || '';
+            let storedFlag = false;
+            try { storedFlag = sessionStorage.getItem('excellent_mobile_app') === 'true'; } catch (e) {}
             const detected = !!(
                 window.isExcellentMobileApp ||
-                sessionStorage.getItem('excellent_mobile_app') === 'true' ||
+                storedFlag ||
                 hash.includes('admin') ||
                 search.includes('target=') ||
                 search.includes('chapter=')
