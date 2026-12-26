@@ -912,5 +912,18 @@ const excelBookData = [
                 shortcut: "Look for the yellow warning triangle icon next to legacy functions in Excel's autocomplete list"
             }
         ]
+    },
+    {
+        id: "chapter19",
+        title: "Chapter 19: Deep Mode (Interactive Excel Labs)",
+        isDeepMode: true,
+        topics: [
+            {
+                heading: "Interactive Step-by-Step MS Excel Course (8 Modules • 28 Lessons)",
+                text: "Practice Excel ranges, $ references, formulas, VLOOKUP/XLOOKUP, tables, conditional formatting, charts, and PivotTables with outputs and quizzes.",
+                shortcut: "Alt + = (AutoSum) | F4 (Lock $) | Ctrl + T (Table) | Alt + N, V (PivotTable)",
+                imgSrc: "images/ex-15-autosum.jpg"
+            }
+        ]
     }
 ];
